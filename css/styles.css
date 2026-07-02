@@ -15,7 +15,7 @@
   --color-surface: #fff;
   --color-border: #e7e4df;
   --color-border-light: #ddd;
-  --color-border-input: #c9c6c0;
+  --color-border-input: #8f8a83; /* ≥3:1 on white (WCAG 1.4.11) */
 
   /* Accent (Razorback red) */
   --color-accent: #9D2235;
@@ -87,6 +87,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor and skip-link landings must clear the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
 }
 
 body {
@@ -504,7 +506,6 @@ form {
 
 .form-card input:focus,
 .form-card textarea:focus {
-  outline: none;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-subtle);
 }
@@ -729,7 +730,6 @@ tbody tr:nth-child(even) {
   margin: 0 auto;
 }
 
-.research h3,
 .section-heading {
   margin-top: var(--space-5xl);
   margin-bottom: var(--space-base);
@@ -1067,6 +1067,12 @@ tbody tr:nth-child(even) {
   color: var(--color-text-muted);
 }
 
+/* Collapsed (pre-load) state: don't reserve the full 82vh frame for a single button. */
+.cv-frame.pdf-embed {
+  height: auto;
+  min-height: 18rem;
+}
+
 /* Without JS the button can't load the iframe, so hide it and let the <noscript> embed show. */
 html:not(.js) .pdf-embed {
   display: none;
@@ -1106,6 +1112,10 @@ html:not(.js) .pdf-embed {
   margin-top: var(--space-2xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
 .report-footer .btn {
@@ -1416,16 +1426,19 @@ html:not(.js) .pdf-embed {
   font-size: 1.25rem;
   cursor: pointer;
   opacity: 0;
+  visibility: hidden; /* keep the hidden button out of the keyboard tab order */
   pointer-events: none;
   transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.3s, background-color 0.2s;
+  transition: opacity 0.3s, transform 0.3s, background-color 0.2s, visibility 0s linear 0.3s;
   box-shadow: 0 6px 16px rgba(157, 34, 53, 0.32);
 }
 
 .back-to-top.visible {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 
 .back-to-top:hover {
@@ -1550,6 +1563,13 @@ html:not(.js) .pdf-embed {
 
   .cv-frame {
     height: 70vh;
+  }
+
+  /* Static (always-embedded) PDF frames render blank/unusable on most mobile
+     browsers — hide them and let the Open/Download buttons do the work.
+     Click-to-load report embeds (.pdf-embed) stay available. */
+  .cv-frame--static {
+    display: none;
   }
 }
 
