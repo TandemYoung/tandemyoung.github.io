@@ -4,17 +4,16 @@
 :root {
   /* Neutrals */
   --color-primary: #2b2b2b;
-  --color-primary-light: #444;
-  --color-primary-hover: #555;
   --color-text: #2f2f2f;
   --color-text-muted: #555;
   --color-text-light: #6b6b6b;
   --color-bg: #f6f5f3;          /* flat, warm off-white */
   --color-bg-alt: #fbfbfa;
   --color-white: #fff;
-  --color-surface: #fff;
+  --color-surface: #fbfbf9;     /* warmed so the shadow, not a seam, separates cards */
   --color-border: #e7e4df;
   --color-border-light: #ddd;
+  --color-hairline: rgba(231, 228, 223, 0.55);
   --color-border-input: #8f8a83; /* ≥3:1 on white (WCAG 1.4.11) */
 
   /* Accent (Razorback red) */
@@ -35,7 +34,11 @@
   --space-3xl: 1.75rem;
   --space-4xl: 2rem;
   --space-5xl: 2.5rem;
-  --space-6xl: 3.5rem;
+  --space-6xl: 3.5rem; /* reserved: full ladder kept even where a step is momentarily unused */
+
+  /* Deep, fluid vertical rhythm between page sections */
+  --space-section: clamp(3.5rem, 7vw, 8rem);
+  --space-section-lg: clamp(5rem, 10vw, 9rem);
 
   /* Radius */
   --radius-sm: 0.25rem;
@@ -47,21 +50,33 @@
   --shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.05);
   --shadow-card: 0 1px 2px rgba(16, 18, 22, 0.04), 0 8px 24px rgba(16, 18, 22, 0.07);
   --shadow-hover: 0 6px 14px rgba(16, 18, 22, 0.08), 0 16px 36px rgba(16, 18, 22, 0.10);
+  --shadow-photo: 0 2px 6px rgba(16, 18, 22, 0.06), 0 18px 40px -12px rgba(16, 18, 22, 0.18);
+
+  /* Motion: one decelerating curve + a 3-tier duration scale */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.18s;
+  --dur-base: 0.28s;
+  --dur-slow: 0.5s;
 
   /* Typography */
   --font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --line-height: 1.6;
+  --line-height: 1.55;
   --line-height-relaxed: 1.7;
-  --line-height-loose: 1.8;
+  --line-height-loose: 1.7;
 
+  --font-size-micro: 0.78rem;
   --font-size-sm: 0.9rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.0625rem;
-  --fs-h4: 1.1rem;
-  --fs-h3: 1.3rem;
-  --fs-h2: 1.7rem;
-  --fs-hero: 2.4rem;
+
+  /* One ~1.25-ratio ladder; the hero is the single oversized break */
+  --fs-h4: 1.25rem;
+  --fs-h3: 1.563rem;
+  --fs-h2: clamp(1.9rem, 3vw, 1.953rem);
+  --fs-h1: clamp(1.8rem, 3vw, 2.441rem);
+  --fs-hero: clamp(2rem, 5.5vw, 3.75rem);
 
   /* Components */
   --card-pad-y: 1.35rem;
@@ -116,7 +131,7 @@ p { margin: 0 0 var(--space-base); }
 
 a {
   color: var(--color-accent);
-  transition: color 0.2s;
+  transition: color var(--dur-base) var(--ease-standard);
 }
 
 a:hover {
@@ -150,7 +165,7 @@ main {
   backdrop-filter: saturate(160%) blur(8px);
   -webkit-backdrop-filter: saturate(160%) blur(8px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 2px 0 0 var(--color-accent), 0 4px 14px rgba(16, 18, 22, 0.05);
+  box-shadow: 0 1px 0 rgba(16, 18, 22, 0.05), 0 4px 14px rgba(16, 18, 22, 0.04);
 }
 
 .site-bar {
@@ -176,7 +191,7 @@ main {
 }
 
 .site-brand:hover {
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .site-header nav {
@@ -195,7 +210,7 @@ main {
   font-weight: 600;
   font-size: 0.95rem;
   border-radius: var(--radius-sm);
-  transition: color 0.2s, background-color 0.2s;
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 
 .site-header nav a::after {
@@ -209,15 +224,12 @@ main {
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.22s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
+/* Monochrome wayfinding: the red underline marks only "you are here" */
 .site-header nav a:hover {
   color: var(--color-primary);
-}
-
-.site-header nav a:hover::after {
-  transform: scaleX(1);
 }
 
 .site-header nav a.active {
@@ -254,7 +266,9 @@ main {
   height: 2px;
   background: var(--color-primary);
   border-radius: 1px;
-  transition: transform 0.2s ease, opacity 0.15s ease, background-color 0.15s ease;
+  transition: transform var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
 }
 
 .nav-toggle-bars {
@@ -296,12 +310,14 @@ main {
 }
 
 section {
-  padding: var(--space-5xl) 0;
+  padding: var(--space-section) 0;
 }
 
 /* Shared interior page-title with static accent underline */
 .page-title {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h1);
+  letter-spacing: -0.015em;
+  text-wrap: balance; /* no single-word orphan lines on long titles */
   margin: 0 0 var(--space-base);
   padding-bottom: var(--space-sm);
   position: relative;
@@ -326,8 +342,7 @@ section {
 .services-lede,
 .portfolio-lede,
 .teaching-lede,
-.blog-lede,
-.report-lede {
+.blog-lede {
   max-width: var(--max-width-text);
   font-size: var(--font-size-lg);
   line-height: var(--line-height-relaxed);
@@ -346,7 +361,7 @@ section {
   overflow: hidden;
   z-index: 200;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-white);
   padding: var(--space-sm) var(--space-base);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   font-weight: 600;
@@ -360,7 +375,7 @@ section {
   width: auto;
   height: auto;
   overflow: visible;
-  color: #fff;
+  color: var(--color-white);
 }
 
 /* ==========================================================================
@@ -379,13 +394,15 @@ section {
   font-weight: 600;
   font-size: var(--font-size-base);
   line-height: 1.3;
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition: background-color var(--dur-base) var(--ease-standard),
+              color var(--dur-base) var(--ease-standard),
+              border-color var(--dur-base) var(--ease-standard),
+              transform var(--dur-base) var(--ease-out);
 }
 
 .btn:hover {
   background: var(--color-accent);
   color: var(--color-white);
-  box-shadow: 0 4px 12px rgba(157, 34, 53, 0.24);
   transform: translateY(-1px);
 }
 
@@ -403,7 +420,7 @@ section {
 
 form button.btn,
 form button {
-  padding: 0.6rem 1.05rem;
+  padding: 0.55rem 1.05rem;
   border: 1.5px solid var(--color-accent);
   border-radius: var(--radius-md);
   background-color: var(--color-accent);
@@ -411,31 +428,61 @@ form button {
   font-size: var(--font-size-base);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition: background-color var(--dur-base) var(--ease-standard),
+              border-color var(--dur-base) var(--ease-standard),
+              transform var(--dur-base) var(--ease-out);
 }
 
 form button.btn:hover,
 form button:hover {
   background-color: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
-  box-shadow: 0 4px 12px rgba(157, 34, 53, 0.24);
   transform: translateY(-1px);
+}
+
+/* Chevron text-link: lower-priority actions read as quiet links, not buttons */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem; /* chevron hugs its own label ... */
+  margin-inline: 0.4rem; /* ... and links keep clear of each other */
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.text-link::after {
+  content: "";
+  width: 0.46rem;
+  height: 0.46rem;
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.text-link:hover::after {
+  transform: translateX(3px) rotate(45deg);
 }
 
 /* ==========================================================================
    Cards (one family across the whole site)
    ========================================================================== */
+/* Depth from light, not lines: hairline border + resting shadow */
 .card,
 .paper-card,
 .project-card,
 .post-card,
 .course-card {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
   padding: var(--card-pad-y) var(--card-pad-x);
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
 }
 
 .card:hover,
@@ -443,9 +490,9 @@ form button:hover {
 .project-card:hover,
 .post-card:hover,
 .course-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--color-accent-border);
+  border-color: var(--color-hairline);
 }
 
 .card h2,
@@ -464,18 +511,6 @@ form button:hover {
   margin-bottom: 0.3rem;
 }
 
-/* Accent-left treatment for editorial cards */
-.paper-card,
-.project-card,
-.course-card {
-  border-left: 3px solid var(--color-border);
-}
-
-.paper-card:hover,
-.project-card:hover,
-.course-card:hover {
-  border-left-color: var(--color-accent);
-}
 
 /* ==========================================================================
    Forms
@@ -501,7 +536,8 @@ form {
   border: 1px solid var(--color-border-input);
   border-radius: var(--radius-md);
   font: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
 }
 
 .form-card input:focus,
@@ -536,7 +572,7 @@ td {
 }
 
 thead th {
-  background: var(--color-accent-subtle);
+  background: var(--color-bg-alt);
   font-family: var(--font-family-heading);
   text-transform: uppercase;
   font-size: var(--font-size-sm);
@@ -575,7 +611,7 @@ tbody tr:nth-child(even) {
   object-fit: cover;
   object-position: center top;
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-card);
+  box-shadow: var(--shadow-photo); /* photography floats on light, not a drawn ring */
 }
 
 .home-content {
@@ -588,14 +624,15 @@ tbody tr:nth-child(even) {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-text-light); /* red is for emphasis, not structure */
 }
 
 .home-title {
   margin: 0 0 var(--space-md);
   font-size: var(--fs-hero);
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .home-lede {
@@ -621,22 +658,28 @@ tbody tr:nth-child(even) {
   max-width: var(--max-width-text);
 }
 
+/* Stats read as one calm figure row, not three boxed cards */
 .home-stats .stat {
-  padding: var(--space-base) var(--space-md);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  text-align: center;
+  padding: 0 var(--space-lg);
+  text-align: left;
+}
+
+.home-stats .stat:first-child {
+  padding-left: 0; /* keep the row flush with the lede and CTAs */
+}
+
+.home-stats .stat + .stat {
+  border-left: 1px solid var(--color-border);
 }
 
 .stat-value {
   font-family: var(--font-family-heading);
-  font-size: 1.7rem;
+  font-size: clamp(1.9rem, 3vw, 2.2rem);
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .stat-label {
@@ -648,7 +691,7 @@ tbody tr:nth-child(even) {
 
 .stat-source {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--font-size-micro);
   color: var(--color-text-light);
   margin-top: 0.2rem;
 }
@@ -680,7 +723,7 @@ tbody tr:nth-child(even) {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-card);
+  box-shadow: var(--shadow-photo);
 }
 
 .about-content {
@@ -702,7 +745,7 @@ tbody tr:nth-child(even) {
   margin-top: var(--space-xl);
   padding: var(--space-base) var(--space-lg);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-alt);
   display: grid;
@@ -766,7 +809,7 @@ tbody tr:nth-child(even) {
 .paper-tag {
   display: inline-block;
   font-style: normal;
-  font-size: 0.78rem;
+  font-size: var(--font-size-micro);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -877,10 +920,9 @@ tbody tr:nth-child(even) {
   margin-top: var(--space-xl);
   padding: var(--space-lg);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 .social-proof p {
@@ -910,7 +952,7 @@ tbody tr:nth-child(even) {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-text-light);
 }
 
 .contact-info {
@@ -953,8 +995,8 @@ tbody tr:nth-child(even) {
   height: 1.85rem;
   margin-bottom: var(--space-sm);
   border-radius: var(--radius-full);
-  background: var(--color-accent-subtle);
-  color: var(--color-accent);
+  background: var(--color-bg);
+  color: var(--color-primary);
   font-weight: 700;
   font-family: var(--font-family-heading);
 }
@@ -974,9 +1016,9 @@ tbody tr:nth-child(even) {
   margin: var(--space-base) 0 0;
   padding: var(--space-lg);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .testimonial blockquote {
@@ -1171,24 +1213,24 @@ html:not(.js) .pdf-embed {
   color: var(--color-text-muted);
 }
 
+/* Bare figure, matching the homepage stats-row language */
 .rating-pill {
   align-self: center;
   white-space: nowrap;
+  text-align: center;
   font-family: var(--font-family-heading);
   font-weight: 700;
-  color: var(--color-accent);
-  background: var(--color-accent-subtle);
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-full);
-  padding: 0.3rem 0.75rem;
-  font-size: var(--font-size-sm);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .rating-pill .rating-label {
   display: block;
   font-family: var(--font-family);
   font-weight: 600;
-  font-size: 0.7rem;
+  font-size: var(--font-size-micro);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-light);
@@ -1250,13 +1292,6 @@ html:not(.js) .pdf-embed {
   padding: 0.2rem var(--space-sm);
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.project-tags li:hover {
-  background: var(--color-accent-subtle);
-  color: var(--color-accent);
-  border-color: var(--color-accent-border);
 }
 
 .project-links {
@@ -1295,7 +1330,7 @@ html:not(.js) .pdf-embed {
 .post-card h2 a {
   color: var(--color-primary);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color var(--dur-base) var(--ease-standard);
 }
 
 .post-card h2 a:hover {
@@ -1361,16 +1396,11 @@ html:not(.js) .pdf-embed {
   border-top: 1px solid var(--color-border);
 }
 
-.reading-time {
-  color: var(--color-text-light);
-  font-size: var(--font-size-sm);
-}
-
 /* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {
-  margin-top: var(--space-6xl);
+  margin-top: var(--space-section-lg); /* let the page exhale before it ends */
   background: var(--color-white);
   border-top: 1px solid var(--color-border);
 }
@@ -1379,7 +1409,7 @@ html:not(.js) .pdf-embed {
   width: 90%;
   max-width: var(--max-width-container);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-base);
+  padding: var(--space-5xl) var(--space-base);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1403,6 +1433,9 @@ html:not(.js) .pdf-embed {
   text-decoration: none;
   font-size: var(--font-size-sm);
   font-weight: 600;
+  /* ~44px touch target without changing the visual layout */
+  padding: 0.7rem 0.25rem;
+  margin: -0.7rem -0.25rem;
 }
 
 .footer-links a:hover {
@@ -1414,23 +1447,28 @@ html:not(.js) .pdf-embed {
    ========================================================================== */
 .back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  bottom: var(--space-4xl);
+  right: var(--space-4xl);
   z-index: 99;
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius-full);
   border: none;
-  background: var(--color-accent);
-  color: #fff;
+  background: rgba(43, 43, 43, 0.62); /* quiet utility, not a red beacon */
+  color: var(--color-white);
   font-size: 1.25rem;
   cursor: pointer;
   opacity: 0;
   visibility: hidden; /* keep the hidden button out of the keyboard tab order */
   pointer-events: none;
   transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.3s, background-color 0.2s, visibility 0s linear 0.3s;
-  box-shadow: 0 6px 16px rgba(157, 34, 53, 0.32);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              background-color var(--dur-fast),
+              visibility 0s linear var(--dur-base);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .back-to-top.visible {
@@ -1442,7 +1480,7 @@ html:not(.js) .pdf-embed {
 }
 
 .back-to-top:hover {
-  background: var(--color-accent-dark);
+  background: rgba(43, 43, 43, 0.8);
   transform: translateY(-2px);
 }
 
@@ -1451,8 +1489,8 @@ html:not(.js) .pdf-embed {
    ========================================================================== */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
 .js [data-reveal].visible {
@@ -1531,10 +1569,6 @@ html:not(.js) .pdf-embed {
     width: 10rem;
   }
 
-  .home-title {
-    font-size: 2rem;
-  }
-
   .about-grid {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
@@ -1586,6 +1620,15 @@ html:not(.js) .pdf-embed {
     grid-template-columns: 1fr;
   }
 
+  /* Stacked stats: drop the column dividers and side padding */
+  .home-stats .stat {
+    padding: 0;
+  }
+
+  .home-stats .stat + .stat {
+    border-left: none;
+  }
+
   .course-card {
     grid-template-columns: 1fr;
   }
@@ -1622,6 +1665,7 @@ html:not(.js) .pdf-embed {
   .nav-toggle-bars::before,
   .nav-toggle-bars::after,
   .btn,
+  .text-link::after,
   .card,
   .paper-card,
   .project-card,
