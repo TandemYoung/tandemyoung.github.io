@@ -6,8 +6,13 @@ sitemap: false
 ---
 
 <section class="blog">
-  <h1 class="page-title">Blog</h1>
-  <p class="blog-lede">Notes on research, methods, and projects I’m exploring.</p>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <p class="kicker">Notes &amp; writing</p>
+      <h1 class="page-title">Blog</h1>
+      <p class="standfirst">Notes on research, methods, and projects I’m exploring.</p>
+    </div>
+  </div>
 
   {% if site.posts.size == 0 %}
   <p>No posts yet — check back soon.</p>
@@ -21,9 +26,11 @@ sitemap: false
         {% assign words = post.content | number_of_words %}{% assign mins = words | plus: 199 | divided_by: 200 %}· {{ mins }} min read
       </p>
       <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
-      <a href="{{ post.url | relative_url }}" class="btn">Read more</a>
+      <a href="{{ post.url | relative_url }}" class="edit">Read more<span aria-hidden="true">&nbsp;&rarr;</span></a>
     </article>
     {% endfor %}
   </div>
   {% endif %}
+
+  <p class="next-step">Want to talk through a research question? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

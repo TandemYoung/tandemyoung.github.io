@@ -23,23 +23,37 @@ description: "Co-authored Heartland Forward report: adding 275 medical residents
 </script>
 
 <section class="report">
-  <a class="back-link" href="{{ 'portfolio.html' | relative_url }}">&larr; Back to Portfolio</a>
-
-  <h1 class="page-title">Economic Contributions of Medical Residencies to Arkansas</h1>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <a class="back-link" href="{{ 'portfolio.html' | relative_url }}"><span aria-hidden="true">&larr;&nbsp;</span>Back to Portfolio</a>
+      <h1 class="page-title">Economic Contributions of Medical Residencies to Arkansas</h1>
+      <p class="standfirst">A co-authored Heartland Forward report on what expanding graduate medical education would mean for Arkansas&rsquo;s economy &mdash; and the state funding that followed.</p>
+    </div>
+  </div>
 
   <p class="report-meta">
     Heartland Forward · March 2025. Authors: Ross DeVol, Rodrigo Ramirez-Perez, Dave Shideler, and Tandem J. Young.
   </p>
 
-  <div class="quick-facts report-facts">
-    <div><strong>Headline finding:</strong> Adding 275 medical residents over six years could generate about $465M in additional economic activity in Arkansas.</div>
-    <div><strong>Implied output:</strong> ~$482K per resident-year (963 resident-years).</div>
-    <div><strong>ROI framing:</strong> CMS cost reports suggest ~$115K per resident annually, implying a greater-than-4x return on investment.</div>
-    <div><strong>Policy outcome:</strong> The analysis contributed to the state appropriating $7.5M in graduate medical education funding.</div>
-  </div>
+  <dl class="facts report-facts">
+    <dt>Headline finding</dt><dd>Adding 275 medical residents over six years could generate about $465M in additional economic activity in Arkansas.</dd>
+    <dt>Implied output</dt><dd>~$482K per resident-year (963 resident-years).</dd>
+    <dt>ROI framing</dt><dd>CMS cost reports suggest ~$115K per resident annually, implying a greater-than-4x return on investment.</dd>
+    <dt>Policy outcome</dt><dd>The analysis contributed to the state appropriating $7.5M in graduate medical education funding.</dd>
+  </dl>
+
+  <figure class="flow-figure">
+    <figcaption>How a study on medical residencies informed Arkansas policy</figcaption>
+    <ol class="flow" role="list">
+      <li><span class="v tnum">275</span><span class="l">new residents over six years</span></li>
+      <li><span class="v tnum">$465M</span><span class="l">projected economic activity</span></li>
+      <li><span class="v tnum">$7.5M</span><span class="l">state appropriation</span></li>
+    </ol>
+    <p class="meta">Source: Heartland Forward, 2025</p>
+  </figure>
 
   <div class="doc-actions">
-    <a class="btn btn-primary" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
+    <a class="btn" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
       Open the full PDF
     </a>
     <a class="btn" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" download>
@@ -50,7 +64,7 @@ description: "Co-authored Heartland Forward report: adding 275 medical residents
   <div class="cv-frame pdf-embed">
     <button
       type="button"
-      class="pdf-embed-load btn btn-primary"
+      class="pdf-embed-load btn"
       data-pdf-src="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}"
       data-pdf-title="Economic Contributions of Medical Residencies to Arkansas (PDF)"
     >View the embedded PDF</button>
@@ -71,8 +85,9 @@ description: "Co-authored Heartland Forward report: adding 275 medical residents
   </p>
 
   <div class="report-footer">
-    <a class="btn" href="{{ 'portfolio.html' | relative_url }}">&larr; Back to Portfolio</a>
-    <a class="btn" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Next report: Mental health &amp; substance use burden</a>
-    <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}#contact">Discuss a similar project</a>
+    <a class="edit" href="{{ 'portfolio.html' | relative_url }}"><span aria-hidden="true">&larr;&nbsp;</span>Back to Portfolio</a>
+    <a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Next report: Mental health &amp; substance use burden<span aria-hidden="true">&nbsp;&rarr;</span></a>
   </div>
+
+  <p class="next-step">Weighing a similar investment in your state or region? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

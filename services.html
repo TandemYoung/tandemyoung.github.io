@@ -5,34 +5,37 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
 ---
 
 <section id="services" class="services">
-  <div class="services-header">
-    <h1 class="page-title">Services</h1>
-    <p class="services-lede">
-      I help research organizations, policy groups, and nonprofits turn complex data into
-      clear, defensible insights — from evaluation design to final deliverables. My niche is
-      spatial and regional economic-impact analysis and health-economics burden modeling for
-      agencies, foundations, and health systems.
-    </p>
+  <div class="masthead">
+    {% include isolines.svg %}
+    <div class="masthead-inner">
+      <p class="kicker">Consulting &amp; applied analysis</p>
+      <h1 class="page-title">Services</h1>
+      <p class="standfirst">
+        I help research organizations, policy groups, and nonprofits turn complex data into
+        clear, defensible insights — specializing in spatial and regional economic-impact
+        analysis and health-economics burden modeling.
+      </p>
+    </div>
   </div>
 
   <!-- How it works -->
   <div class="process">
     <h2 class="section-heading">How it works</h2>
-    <ol class="process-steps">
+    <ol class="steps" role="list">
       <li>
-        <h3>Intro call</h3>
+        <p class="t">Intro call</p>
         <p>A free 30-minute call to understand your question, your data, the timeline, and any constraints.</p>
       </li>
       <li>
-        <h3>Scoped proposal</h3>
+        <p class="t">Scoped proposal</p>
         <p>A short written proposal with the approach, deliverables, timeline, and a fixed price — no surprises.</p>
       </li>
       <li>
-        <h3>Analysis</h3>
+        <p class="t">Analysis</p>
         <p>Transparent, reproducible work with checkpoints along the way so you stay in the loop.</p>
       </li>
       <li>
-        <h3>Deliverable &amp; walkthrough</h3>
+        <p class="t">Deliverable &amp; walkthrough</p>
         <p>Final memo, model, or visuals — plus a live walkthrough and the documented code behind it.</p>
       </li>
     </ol>
@@ -50,7 +53,7 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
           for the Heartland and Arkansas — used to inform mental-health policy and funding conversations.
         </p>
         <div class="project-links">
-          <a class="btn" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary</a>
+          <a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
         </div>
       </article>
 
@@ -62,7 +65,7 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
           activity — analysis that supported $7.5M in state graduate-medical-education funding.
         </p>
         <div class="project-links">
-          <a class="btn" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary</a>
+          <a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
         </div>
       </article>
 
@@ -91,7 +94,7 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
   -->
 
   <div class="social-proof">
-    <p><strong>Organizations I’ve worked with:</strong></p>
+    <h2 class="kicker">Selected clients</h2>
     <ul class="client-list">
       <li>Heartland Forward</li>
       <li>NORC at the University of Chicago</li>
@@ -110,7 +113,7 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
     <div class="services-left">
       <div class="card">
         <h2>What I can help with</h2>
-        <ul class="service-list">
+        <ul class="plain-list service-items">
           <li>
             <strong>Economic &amp; policy analysis</strong><br>
             Program evaluation, impact assessment, and translating findings for stakeholders and funders.
@@ -131,9 +134,9 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
       </div>
 
       <div class="services-cards">
-        <div class="card">
-          <h2>Typical deliverables</h2>
-          <ul>
+        <div>
+          <h2 class="kicker">Typical deliverables</h2>
+          <ul class="plain-list">
             <li>One-page memo or briefing deck</li>
             <li>Clean dataset + code (Python/R) with README</li>
             <li>Visualizations (maps, charts) + interpretation</li>
@@ -141,9 +144,9 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
           </ul>
         </div>
 
-        <div class="card">
-          <h2>Tools</h2>
-          <ul>
+        <div>
+          <h2 class="kicker">Tools</h2>
+          <ul class="plain-list">
             <li>Python (pandas, geopandas, scikit-learn)</li>
             <li>R (tidyverse, sf)</li>
             <li>Stata / SQL</li>
@@ -154,12 +157,16 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
 
       <div class="card">
         <h2>Engagement &amp; pricing</h2>
-        <div class="quick-facts">
-          <div><strong>Structure:</strong> Project-based, scoped to a fixed written proposal after a free intro call.</div>
-          <div><strong>Timeline:</strong> Agreed up front in the proposal and matched to your deadline.</div>
-          <div><strong>Pricing:</strong> A fixed project fee scoped to your budget, with an hourly option for smaller analyses.</div>
-          <div><strong>Availability:</strong> A limited number of engagements at a time, alongside my doctoral research.</div>
-        </div>
+        <dl class="facts">
+          <dt>Structure</dt>
+          <dd>Project-based, scoped to a fixed written proposal after a free intro call.</dd>
+          <dt>Timeline</dt>
+          <dd>Agreed up front in the proposal and matched to your deadline.</dd>
+          <dt>Pricing</dt>
+          <dd>A fixed project fee scoped to your budget, with an hourly option for smaller analyses.</dd>
+          <dt>Availability</dt>
+          <dd>A limited number of engagements at a time, alongside my doctoral research.</dd>
+        </dl>
         <p class="form-note">Consulting work is independent of my role at the University of Arkansas.</p>
       </div>
     </div>
@@ -202,23 +209,25 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
           Your details are used only to respond to you and are never shared.
         </p>
 
-        <div class="quick-facts contact-info">
-          <div><strong>Email:</strong> <a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></div>
-          <div>
-            <strong>LinkedIn:</strong>
+        <dl class="facts contact-info">
+          <dt>Email</dt>
+          <dd><a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></dd>
+          <dt>LinkedIn</dt>
+          <dd>
             <a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">
               tandemyoung
             </a>
-          </div>
+          </dd>
           <!-- TODO (placeholder): add a booking link for higher-intent leads once you set one up, e.g.:
-          <div><strong>Book a call:</strong> <a href="https://cal.com/your-handle" target="_blank" rel="noopener noreferrer">Schedule an intro call</a></div>
+          <dt>Book a call</dt>
+          <dd><a href="https://cal.com/your-handle" target="_blank" rel="noopener noreferrer">Schedule an intro call</a></dd>
           -->
-        </div>
+        </dl>
       </div>
 
       <div class="card">
         <h2>Good fit if you need…</h2>
-        <ul>
+        <ul class="plain-list">
           <li>Grant-ready analysis and reporting</li>
           <li>Research that holds up to peer review</li>
           <li>Maps and regional data for community planning</li>
@@ -227,4 +236,6 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
       </div>
     </aside>
   </div>
+
+  <p class="next-step">Prefer email? Write to <a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a> — or <a class="edit" href="#contact">request a consultation above<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

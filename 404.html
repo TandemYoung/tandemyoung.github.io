@@ -4,8 +4,12 @@ title: Page Not Found
 ---
 
 <section class="cv">
-  <p class="home-eyebrow">Error 404</p>
-  <h1 class="page-title">Page not found</h1>
-  <p class="lede">Sorry, the page you’re looking for doesn’t exist or may have moved.</p>
-  <p><a href="{{ '/' | relative_url }}" class="btn btn-primary">Back to home</a></p>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <p class="kicker">Error 404</p>
+      <h1 class="page-title">Page not found</h1>
+      <p class="standfirst">Sorry, the page you&rsquo;re looking for doesn&rsquo;t exist or may have moved.</p>
+    </div>
+  </div>
+  <p><a href="{{ '/' | relative_url }}" class="edit">Back to home<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

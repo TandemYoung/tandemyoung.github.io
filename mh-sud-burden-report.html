@@ -24,24 +24,40 @@ description: "Co-authored NORC report quantifying the $107.3B annual U.S. econom
 </script>
 
 <section class="report">
-  <a class="back-link" href="{{ 'portfolio.html' | relative_url }}">&larr; Back to Portfolio</a>
-
-  <h1 class="page-title">Economic Burden of Mental Health and Substance Use Disorders</h1>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <a class="back-link" href="{{ 'portfolio.html' | relative_url }}"><span aria-hidden="true">&larr;&nbsp;</span>Back to Portfolio</a>
+      <h1 class="page-title">Economic Burden of Mental Health and Substance Use Disorders</h1>
+      <p class="standfirst">A co-authored NORC report quantifying the $107.3 billion annual economic burden of mental health and substance use disorders in the United States, with Heartland-region and Arkansas detail.</p>
+    </div>
+  </div>
 
   <p class="report-meta">
     NORC at the University of Chicago · February 2026. Authors: A. F. Kritikos, M. Hefferon, D. Chelluri,
     M. L. Hughes, and Tandem J. Young. Supported by Arisa Health and Centerstone.
   </p>
 
-  <div class="quick-facts report-facts">
-    <div><strong>Headline finding:</strong> Mental health and substance use disorders impose a $107.3 billion annual economic burden on the U.S.</div>
-    <div><strong>Breakdown:</strong> $59.5B in health care costs + $47.7B in productivity losses (absenteeism, unemployment, and foregone tax revenue).</div>
-    <div><strong>Heartland region:</strong> $11.2B burden across 7 states (AR, IL, IN, KS, MO, OK, TN).</div>
-    <div><strong>Arkansas impact:</strong> ≈$0.7B total burden (≈$0.6B health care + ≈$90M in lost wages).</div>
-  </div>
+  <dl class="facts report-facts">
+    <dt>Headline finding</dt><dd>Mental health and substance use disorders impose a $107.3 billion annual economic burden on the U.S.</dd>
+    <dt>Breakdown</dt><dd>$59.5B in health care costs + $47.7B in productivity losses (absenteeism, unemployment, and foregone tax revenue).</dd>
+    <dt>Heartland region</dt><dd>$11.2B burden across 7 states (AR, IL, IN, KS, MO, OK, TN).</dd>
+    <dt>Arkansas impact</dt><dd>≈$0.7B total burden (≈$0.6B health care + ≈$90M in lost wages).</dd>
+  </dl>
+
+  <figure class="burden">
+    <figcaption><span class="bt">Economic burden of treated mental health &amp; substance use disorders</span>
+    <span class="meta">estimated annual cost</span></figcaption>
+    <div class="row"><p class="rh"><span class="rl">United States</span> <strong class="tnum rt">$107.3B</strong></p>
+      <div class="track"><div class="bar" style="width:100%"><span style="flex-basis:55.5%;background:#1a2b4a"></span><span style="flex-basis:44.5%;background:#5a6b89"></span></div></div>
+      <p class="bd"><span class="swb" style="background:#1a2b4a"></span><strong class="tnum">$59.5B</strong> Direct health care
+         <span class="swb" style="background:#5a6b89"></span><strong class="tnum">$47.7B</strong> Lost productivity</p></div>
+    <div class="row"><p class="rh"><span class="rl">Heartland (7 states)</span> <strong class="tnum rt">$11.2B</strong></p>
+      <div class="track"><div class="bar" style="width:10.4%"><span style="flex-basis:76.8%;background:#1a2b4a"></span><span style="flex-basis:23.2%;background:#5a6b89"></span></div></div></div>
+    <p class="meta">Source: NORC at the University of Chicago, 2026</p>
+  </figure>
 
   <div class="doc-actions">
-    <a class="btn btn-primary" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
+    <a class="btn" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
       Open the full PDF
     </a>
     <a class="btn" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" download>
@@ -52,7 +68,7 @@ description: "Co-authored NORC report quantifying the $107.3B annual U.S. econom
   <div class="cv-frame pdf-embed">
     <button
       type="button"
-      class="pdf-embed-load btn btn-primary"
+      class="pdf-embed-load btn"
       data-pdf-src="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}"
       data-pdf-title="Economic Burden of Mental Health and Substance Use Disorders (PDF)"
     >View the embedded PDF</button>
@@ -73,8 +89,9 @@ description: "Co-authored NORC report quantifying the $107.3B annual U.S. econom
   </p>
 
   <div class="report-footer">
-    <a class="btn" href="{{ 'portfolio.html' | relative_url }}">&larr; Back to Portfolio</a>
-    <a class="btn" href="{{ 'medical-residencies-report.html' | relative_url }}">Next report: Medical residencies in Arkansas</a>
-    <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}#contact">Discuss a similar project</a>
+    <a class="edit" href="{{ 'portfolio.html' | relative_url }}"><span aria-hidden="true">&larr;&nbsp;</span>Back to Portfolio</a>
+    <a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}">Next report: Medical residencies in Arkansas<span aria-hidden="true">&nbsp;&rarr;</span></a>
   </div>
+
+  <p class="next-step">Need a burden analysis like this for your region or organization? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>
