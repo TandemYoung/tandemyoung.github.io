@@ -20,7 +20,8 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
           sizes="(max-width: 768px) 15rem, 17rem"
           alt="Tandem J. Young"
           width="800" height="1000"
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
         >
       </picture>
     </figure>
@@ -66,7 +67,7 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
       </div>
 
       <div class="about-cta">
-        <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}">Request a consultation</a>
+        <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
         <a class="btn" href="{{ 'cv.html' | relative_url }}">View CV</a>
       </div>
     </div>
