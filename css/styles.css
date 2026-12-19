@@ -40,6 +40,50 @@
   src: url('../fonts/source-serif-4-latin-opsz-italic.woff2') format('woff2-variations');
 }
 
+/* The latin subsets above leave out ← → ≈ ≠ ≤ ≥, so those characters fell back
+   to system fonts (Lucida Grande, Georgia). These 2–3.5 KB supplements, cut
+   from the same font versions, fill the gap; unicode-range means a page fetches
+   one only when it uses one of the characters (the EB Garamond one is also
+   preloaded in _includes/head.html, as every page has arrow links). The italic
+   copies point at the same upright files: font matching filters by style
+   before unicode-range, and upright arrows and signs sit fine in italic text.
+   Provenance and licences: fonts/README.txt */
+@font-face {
+  font-family: 'EB Garamond Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url('../fonts/eb-garamond-symbols-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+2190, U+2192, U+2248, U+2260, U+2264-2265;
+}
+
+@font-face {
+  font-family: 'EB Garamond Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url('../fonts/eb-garamond-symbols-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+2190, U+2192, U+2248, U+2260, U+2264-2265;
+}
+
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../fonts/source-serif-4-symbols-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+2190, U+2192, U+2248, U+2260, U+2264-2265;
+}
+
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../fonts/source-serif-4-symbols-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+2190, U+2192, U+2248, U+2260, U+2264-2265;
+}
+
 /* ==========================================================================
    Design Tokens
    ========================================================================== */
@@ -75,7 +119,6 @@
   --sp-5: 2.5rem;
   --sp-6: 4rem;
   --space-section: clamp(3.5rem, 7vw, 6.5rem);
-  --space-section-lg: clamp(4.5rem, 9vw, 8rem);
 
   /* Radius: small and quiet */
   --radius-sm: 3px;
@@ -128,6 +171,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  /* Sticky footer: on short pages the footer sits at the bottom of the
+     window instead of leaving a white band beneath it */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 h1, h2, h3, h4 {
@@ -135,6 +184,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   color: var(--c-navy);
   line-height: 1.2;
+  overflow-wrap: break-word; /* long words at a large text size on a phone */
 }
 
 h1 { font-size: var(--fs-h1); }
@@ -162,6 +212,7 @@ img {
 
 main {
   display: block;
+  flex: 1 0 auto; /* takes the slack, pushing the footer down (see body) */
 }
 
 ::selection {
@@ -173,6 +224,14 @@ hr {
   border: 0;
   border-top: 1px solid var(--c-rule);
   margin: var(--sp-4) 0;
+}
+
+/* Form controls don't inherit type by default (buttons drew in Arial) */
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 /* Visible focus ring for keyboard users */
@@ -247,7 +306,6 @@ hr {
   border: 1px solid var(--c-rule);
   border-radius: var(--radius-md);
   padding: 0.1rem 0.5rem;
-  white-space: nowrap;
 }
 
 /* Pull quote: accent-rule lift for one line of prose */
@@ -328,6 +386,7 @@ hr {
 }
 
 .plain-list li {
+  margin: 0;
   padding: 0.45rem 0;
   border-top: 1px solid var(--c-rule);
 }
@@ -352,7 +411,7 @@ hr {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
   width: 90%;
   max-width: var(--max-width-container);
   min-height: var(--header-h);
@@ -418,6 +477,7 @@ hr {
   padding: 0;
   width: 2.75rem;
   height: 2.5rem;
+  flex: none; /* never squeezed by a long brand */
 }
 
 .nav-toggle:hover {
@@ -650,9 +710,13 @@ section {
   border-color: var(--c-navy);
 }
 
-/* On navy the hover border would vanish against white — keep it clean */
-.masthead .cta:hover,
-.home-hero-band .cta:hover {
+/* On navy the hover border would vanish against white — keep it clean.
+   The colour must be restated: the navy surfaces' `a:hover { color: #fff }`
+   rules (0,2,1) outrank `.cta:hover` (0,2,0) and turned the label white on
+   white. :is() keeps this at (0,3,0) for every navy surface. */
+:is(.masthead, .home-hero-band, .site-footer) :is(.cta, .btn-primary):hover {
+  color: var(--c-navy);
+  background: #fff; /* .btn:hover would otherwise keep a .btn-primary navy */
   border-color: transparent;
 }
 
@@ -697,6 +761,7 @@ section {
 form button.btn,
 form button {
   align-self: flex-start;
+  margin-top: var(--sp-4); /* clear of the textarea (.btn zeroes margins) */
   font-family: var(--f-display);
   font-size: var(--fs-h3);
   font-weight: 500;
@@ -811,12 +876,19 @@ form button:hover {
   font-size: var(--fs-h3);
 }
 
-.card ul {
+/* A trailing margin would add to whatever spacing sits outside the card */
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Defaults for bare lists in a card. :where() keeps them at element
+   specificity, so a component list (.plain-list) inside a card wins. */
+:where(.card) ul {
   margin: 0;
   padding-left: var(--sp-4);
 }
 
-.card li {
+:where(.card) li {
   margin-bottom: 0.3rem;
 }
 
@@ -908,10 +980,18 @@ form button:hover {
 /* ==========================================================================
    Figures: ImpactFlow (result sequence) + BurdenBar (segmented bars)
    ========================================================================== */
+/* Flush with the text column: without this the browser's default figure
+   margin (40px each side) insets both figures */
+.flow-figure,
+.burden {
+  margin: var(--sp-5) 0;
+}
+
 .flow-figure figcaption,
 .burden figcaption {
   font-family: var(--f-display);
   font-size: var(--fs-h3);
+  line-height: 1.3;
   color: var(--c-navy);
   margin-bottom: var(--sp-4);
 }
@@ -944,8 +1024,11 @@ form button:hover {
   content: '\2192' / '';
   position: absolute;
   top: 50%;
-  right: -1.1rem;
-  transform: translateY(-50%);
+  /* Centred in the gap whatever the glyph's width: anchor the box's right
+     edge at the gap's midpoint (half the gap plus the 1px border), then
+     shift it back by half its own width */
+  right: calc(var(--sp-4) / -2 - 1px);
+  transform: translate(50%, -50%);
   color: var(--c-meta);
   font-size: var(--fs-h3);
 }
@@ -973,8 +1056,10 @@ form button:hover {
   color: var(--c-navy);
 }
 
+/* The note gets its own line under the title (inline, it split mid-phrase) */
 .burden figcaption .meta {
-  margin-left: var(--sp-3);
+  display: block;
+  margin-top: var(--sp-1);
 }
 
 .burden .row {
@@ -1029,7 +1114,18 @@ form button:hover {
   flex-wrap: wrap;
 }
 
+/* One legend key (swatch, value, label) wraps as a unit, never split. At very
+   large text sizes the label may drop under the swatch and value rather than
+   overflow the column. */
+.burden .key {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .burden .swb {
+  flex: none;
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 2px;
@@ -1468,7 +1564,13 @@ tbody tr:nth-child(even) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
-  margin-top: var(--sp-3);
+}
+
+/* The groups in each column are unboxed now, so they need their own rhythm:
+   each block stands clear of the one above it */
+.services-left > * + *,
+.services-right > * + * {
+  margin-top: var(--sp-5);
 }
 
 .service-list {
@@ -1840,6 +1942,9 @@ html:not(.js) .pdf-embed {
 .blog-post {
   max-width: var(--max-width-post);
   margin: 0 auto;
+  /* Posts have no <section>, so give them the space sections get above and
+     below (the footer carries no top margin) */
+  padding-block: var(--space-section);
 }
 
 .post-header {
@@ -1881,8 +1986,9 @@ html:not(.js) .pdf-embed {
 /* ==========================================================================
    Footer — navy colophon with accent hairline
    ========================================================================== */
+/* No top margin: the last section's bottom padding already clears the
+   content (a margin here stacked on it and left ~265px of dead white). */
 .site-footer {
-  margin-top: var(--space-section-lg);
   border-top: 3px solid var(--c-accent);
   background: var(--c-navy);
   color: #fff;
@@ -1944,6 +2050,7 @@ html:not(.js) .pdf-embed {
 
 .footer-contact a {
   color: #fff;
+  overflow-wrap: anywhere; /* the email address, at a large text size */
 }
 
 .footer-contact a:hover {
@@ -1979,7 +2086,9 @@ html:not(.js) .pdf-embed {
   border: 1px solid rgba(255, 255, 255, 0.4);
   background: var(--c-navy);
   color: #fff;
+  font-family: var(--f-display);
   font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -2040,9 +2149,29 @@ html:not(.js) .pdf-embed {
   }
 }
 
-@media (max-width: 768px) {
+/* Menu button: the one-row nav needs a ~806px viewport in EB Garamond and
+   ~893px in the Georgia fallback shown while fonts load, so it collapses
+   below 900px rather than wrapping to a taller header (anchor offsets and the
+   sticky About photo assume one row). Set in em so it scales when the reader
+   enlarges the browser's default text size; that holds up to about 24px.
+   Beyond that, the bar's px max-width (--max-width-container) can still wrap
+   the nav on very wide windows. */
+@media (max-width: 56.25em) {
   .nav-toggle {
     display: inline-flex;
+  }
+
+  /* At a large default text size on a phone the name is wider than the bar;
+     let it shorten with an ellipsis rather than push the menu button off
+     screen (min-width: 0 lets the flex item shrink at all). The padding,
+     cancelled by the margin, keeps the overhang of the T and the final g
+     inside the clip. Not above the breakpoint: there the nav wraps instead. */
+  .site-brand {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-inline: 0.1em;
+    margin-inline: -0.1em;
   }
 
   .site-header nav {
@@ -2057,14 +2186,30 @@ html:not(.js) .pdf-embed {
     background: var(--c-bg);
     border-bottom: 1px solid var(--c-rule);
     padding: var(--sp-1) 0;
+    /* The menu lives in the sticky header, so the page can't scroll it into
+       view: if it is ever taller than the window, it scrolls on its own (short
+       screens get two columns first, below). The inline nav's wrap and
+       end-packing must be undone, or a capped column wraps unevenly instead.
+       It starts on the header's 1px rule (top: 100% is the padding box), so
+       header-h alone brings its bottom to the window's edge. */
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .site-header nav.is-open {
     display: flex;
   }
 
+  /* Labels line up with the brand: the bar's inset (5% each side, or more
+     once its max-width caps it, as on wide windows at an enlarged text
+     size) plus its 1rem padding, less the 3px marker rule */
   .site-header nav a {
-    padding: var(--sp-3) var(--sp-4);
+    padding: var(--sp-3) var(--sp-4) var(--sp-3)
+      calc(max(5%, (100% - var(--max-width-container)) / 2) + var(--sp-3) - 3px);
     border-radius: 0;
     border-left: 3px solid transparent;
   }
@@ -2075,6 +2220,36 @@ html:not(.js) .pdf-embed {
     text-decoration: none;
   }
 
+  /* Rows span the full width and sit edge to edge, so an outset ring would be
+     cut off by the menu's edges and by the next row's background */
+  .site-header nav a:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+/* Short screens (landscape phones; short windows at a large text size): one
+   column of seven 60px rows doesn't fit under the header, so the menu becomes
+   two columns of shorter rows (still 52px tall to tap) and every link shows
+   without scrolling. 31em is roughly the header plus the one-column menu. Both
+   columns need about 12.6em of width, so a phone at a very large text size
+   keeps the single column, which scrolls. */
+@media (min-width: 13em) and (max-width: 56.25em) and (max-height: 31em) {
+  .site-header nav.is-open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+
+  /* A grid item's % padding resolves against its column, half the menu, so
+     the brand-aligned inset doubles its % and halves the cap term */
+  .site-header nav a {
+    padding-block: 0.75rem;
+    padding-left: calc(max(10%, 100% - var(--max-width-container) / 2) + var(--sp-3) - 3px);
+  }
+}
+
+@media (max-width: 768px) {
   .container {
     width: 94%;
     padding: var(--sp-2);
@@ -2111,6 +2286,7 @@ html:not(.js) .pdf-embed {
 
   .services-cards {
     grid-template-columns: 1fr;
+    row-gap: var(--sp-5); /* stacked groups keep the 40px rhythm */
   }
 
   .cv-frame {
@@ -2125,20 +2301,23 @@ html:not(.js) .pdf-embed {
   }
 }
 
-@media (max-width: 700px) {
+/* ImpactFlow stacks in a column. In em, like the nav query, so the row of
+   boxes also stacks when the reader enlarges the default text size. */
+@media (max-width: 43.75em) {
   .flow {
     flex-direction: column;
     max-width: 26rem;
   }
 
+  /* Centred in the 40px gap below the box, same method as the → */
   .flow li:not(:last-child)::after {
     content: '\2193'; /* ↓ */
     content: '\2193' / '';
     top: auto;
     right: auto;
-    bottom: -1.65rem;
+    bottom: calc(var(--sp-5) / -2 - 1px);
     left: var(--sp-4);
-    transform: none;
+    transform: translateY(50%);
   }
 
   .flow {
@@ -2214,5 +2393,80 @@ html:not(.js) .pdf-embed {
   .course-card,
   .back-to-top {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+@media (forced-colors: active) {
+  /* Forced colors replace backgrounds, which are all the menu icon is made of */
+  .nav-toggle-bars,
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    background: ButtonText;
+  }
+
+  /* ...and make transparent borders visible, which would give every menu row
+     the current page's marker */
+  .site-header nav a:not(.active) {
+    border-left-color: Canvas;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+@media print {
+  /* Menu, menu button and back-to-top do nothing on paper, and a menu left
+     open would print over the page. The ID outranks the screen's .is-open. */
+  .site-header .nav-toggle,
+  #site-nav,
+  .back-to-top {
+    display: none;
+  }
+
+  /* Print the header once, at the top of page 1, and the About photo in its
+     place, however far the reader had scrolled (sticky would stamp them
+     wherever the viewport was) */
+  .site-header,
+  .about-photo-wrap {
+    position: static;
+  }
+
+  /* Cards that fade in on scroll would print blank if not yet scrolled to */
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Undo the screen's sticky-footer layout: Safari ignores break-inside on
+     flex items, and takes 100dvh from the window's height even on paper */
+  body {
+    display: block;
+    min-height: 0;
+  }
+
+  .site-footer {
+    break-inside: avoid;
+  }
+
+  /* Papers print as plain blocks. Where a grid entry crosses a page break,
+     Chrome closes the gap above its JEL line and Safari cuts a line of text
+     in half. */
+  .paper-list,
+  .paper-list > * {
+    display: block;
+  }
+
+  .paper-list > * {
+    position: relative;
+    padding-left: 4.25rem; /* the numeral column plus its gap */
+  }
+
+  .paper-list > *::before {
+    position: absolute;
+    left: 0;
   }
 }
