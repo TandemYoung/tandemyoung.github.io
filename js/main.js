@@ -45,7 +45,8 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Mobile nav toggle (open/close, close on link click, close on Escape)
+  // Mobile nav toggle (open/close, close on link click, close on Escape, close
+  // when focus or a click moves outside the menu)
   // ---------------------------------------------------------------------------
   function initNavToggle() {
     var nav = document.getElementById('site-nav');
@@ -57,9 +58,37 @@
       btn.setAttribute('aria-expanded', 'false');
     }
 
+    // Focus landing anywhere outside the menu and its button (Tab past the
+    // last link, Shift+Tab off the button, the skip link) closes the menu, so
+    // it never covers the newly focused control (WCAG 2.4.11). Leaving the
+    // window fires no focusin, so switching tabs keeps it open.
+    document.addEventListener('focusin', function (e) {
+      var inside = nav.contains(e.target) || btn.contains(e.target);
+      if (nav.classList.contains('is-open') && !inside) close();
+    });
+
+    // So does a click or tap on the page. The header bar doesn't count, as a
+    // precaution for iPhones: a tap just beside the button may reach the bar
+    // as a pointerdown but the button as a click, which would close the menu
+    // and open it again.
+    var header = btn.closest('.site-header');
+    document.addEventListener('pointerdown', function (e) {
+      if (nav.classList.contains('is-open') && !header.contains(e.target)) close();
+    });
+
+    // A click into an iframe (the CV and report PDFs) reaches neither
+    // listener; this document only sees its window lose focus to the frame
+    window.addEventListener('blur', function () {
+      setTimeout(function () {
+        var el = document.activeElement;
+        if (nav.classList.contains('is-open') && el && el.tagName === 'IFRAME') close();
+      }, 0);
+    });
+
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) nav.scrollTop = 0; // a menu scrolled last time reopens at the top
     });
 
     nav.querySelectorAll('a').forEach(function (a) {

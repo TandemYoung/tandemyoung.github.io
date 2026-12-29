@@ -5,6 +5,15 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
 ---
 
 <section id="about" class="about">
+  <div class="masthead">
+    {% include isolines.svg %}
+    <div class="masthead-inner">
+      <p class="kicker">Applied &amp; spatial economist</p>
+      <h1 class="page-title">About</h1>
+      <p class="standfirst">PhD candidate in economics at the University of Arkansas, measuring how place, public lands, federal spending, and infrastructure shape local economies.</p>
+    </div>
+  </div>
+
   <div class="about-grid">
     <figure class="about-photo-wrap">
       <picture>
@@ -27,19 +36,19 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
     </figure>
 
     <div class="about-content">
-      <h1 class="page-title">About</h1>
       <p class="about-lede">
-        I came to economics from a finance background, drawn to the questions where careful measurement
-        changes the answer. Today I’m a PhD candidate at the University of Arkansas, where my dissertation —
-        <em>Essays in Spatial and Regional Economics</em> — develops methods for measuring how place, public
-        lands, federal spending, and infrastructure shape local economies. Alongside that academic work, I
-        partner with research organizations and agencies to bring the same rigor to applied policy questions.
+        I came to economics from a finance background. Today I’m a PhD candidate at the University of
+        Arkansas, where my dissertation — <em>Essays in Spatial and Regional Economics</em> — develops
+        the methods behind exactly that measurement. Alongside the academic work, I partner with
+        research organizations and agencies to bring the same rigor to applied policy questions.
       </p>
 
+      <p class="pull">I’m drawn to the questions where careful measurement changes the answer.</p>
+
       <div class="about-cards">
-        <div class="card">
-          <h2>Research interests</h2>
-          <ul>
+        <div>
+          <h2 class="kicker">Research interests</h2>
+          <ul class="plain-list">
             <li>Spatial &amp; regional economics</li>
             <li>Applied econometrics &amp; causal inference</li>
             <li>AI exposure &amp; labor markets</li>
@@ -47,9 +56,9 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
           </ul>
         </div>
 
-        <div class="card">
-          <h2>Outside of work</h2>
-          <ul>
+        <div>
+          <h2 class="kicker">Outside of work</h2>
+          <ul class="plain-list">
             <li>Kayaking and mountain biking</li>
             <li>String bass (performed at Carnegie Hall)</li>
             <li>Hunting and the outdoors</li>
@@ -57,19 +66,24 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
         </div>
       </div>
 
-      <div class="quick-facts">
-        <div><strong>PhD (expected):</strong> May 2027 · University of Arkansas</div>
-        <div><strong>Advisor:</strong> Hyunseok Jung (Committee Chair)</div>
-        <div><strong>Location:</strong> Fayetteville, AR</div>
-        <div><strong>Email:</strong> <a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></div>
-        <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></div>
-        <div><strong>GitHub:</strong> <a href="https://github.com/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></div>
-      </div>
+      <aside class="glance">
+        <p class="kicker">At a glance</p>
+        <dl class="facts">
+          <dt>PhD (expected)</dt><dd>May 2027 · University of Arkansas</dd>
+          <dt>Advisor</dt><dd>Hyunseok Jung (Committee Chair)</dd>
+          <dt>Location</dt><dd>Fayetteville, AR</dd>
+          <dt>Email</dt><dd><a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></dd>
+        </dl>
+      </aside>
 
       <div class="about-cta">
-        <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
+        <a class="btn" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
         <a class="btn" href="{{ 'cv.html' | relative_url }}">View CV</a>
       </div>
     </div>
   </div>
+
+  <p class="next-step">Want to talk through a research or policy question? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

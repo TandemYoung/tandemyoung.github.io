@@ -5,67 +5,97 @@ description: "Tandem J. Young — applied and spatial economist building econome
 ---
 
 <section class="home">
-  <div class="home-hero">
-    <figure class="home-photo-wrap">
-      <picture>
-        <source
-          type="image/webp"
-          srcset="{{ '/images/headshot-2026-320.webp' | relative_url }} 320w, {{ '/images/headshot-2026-640.webp' | relative_url }} 640w"
-          sizes="(max-width: 768px) 10rem, 14rem"
-        >
-        <img
-          class="home-photo"
-          src="{{ '/images/headshot-2026-640.jpg' | relative_url }}"
-          srcset="{{ '/images/headshot-2026-320.jpg' | relative_url }} 320w, {{ '/images/headshot-2026-640.jpg' | relative_url }} 640w"
-          sizes="(max-width: 768px) 10rem, 14rem"
-          alt="Tandem J. Young"
-          width="1000" height="1250"
-          loading="eager"
-          fetchpriority="high"
-        >
-      </picture>
-    </figure>
-
-    <div class="home-content">
-      <p class="home-eyebrow">PhD Candidate in Economics · University of Arkansas</p>
+  <div class="home-hero-band">
+    {% include isolines.svg %}
+    <div class="home-hero">
+      <p class="kicker">Tandem J. Young &middot; PhD Candidate in Economics &middot; University of Arkansas</p>
       <h1 class="home-title">Applied economics for research and policy</h1>
       <p class="home-lede">
-        I’m Tandem Young, an applied economist working across academia and practice. I build spatial and
-        econometric evidence for organizations including NORC at the University of Chicago, Heartland Forward,
-        and the Arkansas Game and Fish Commission — turning complex data into clear, defensible answers for
-        research and policy.
+        Spatial and econometric evidence that turns complex data into clear, defensible answers.
       </p>
+      <div class="home-actions">
+        <a class="cta" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
+        <a class="edit" href="{{ 'research.html' | relative_url }}">Research<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        <a class="edit" href="{{ 'cv.html' | relative_url }}">CV<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </div>
 
       <div class="home-stats">
         <div class="stat">
-          <div class="stat-value">$107.3B</div>
+          <div class="stat-value tnum">$107.3B</div>
           <p class="stat-label">
             Economic burden quantified
             <span class="stat-source">NORC, 2026 (co-author)</span>
           </p>
         </div>
         <div class="stat">
-          <div class="stat-value">$465M</div>
+          <div class="stat-value tnum">$465M</div>
           <p class="stat-label">
             GME expansion modeled
             <span class="stat-source">Arkansas, 2025 (co-author)</span>
           </p>
         </div>
         <div class="stat">
-          <div class="stat-value">9</div>
+          <div class="stat-value tnum">9</div>
           <p class="stat-label">
             Client organizations served
-            <span class="stat-source">2022–present</span>
+            <span class="stat-source">2022&ndash;present</span>
           </p>
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="home-actions">
-        <a class="btn btn-primary" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
-        <a class="btn" href="{{ 'research.html' | relative_url }}">Research</a>
-        <a class="btn" href="{{ 'portfolio.html' | relative_url }}">Portfolio</a>
-        <a class="btn" href="{{ 'cv.html' | relative_url }}">CV</a>
-      </div>
+  <div class="home-about">
+    <figure class="home-photo-wrap">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="{{ '/images/headshot-2026-320.webp' | relative_url }} 320w, {{ '/images/headshot-2026-640.webp' | relative_url }} 640w"
+          sizes="10rem"
+        >
+        <img
+          class="home-photo"
+          src="{{ '/images/headshot-2026-640.jpg' | relative_url }}"
+          srcset="{{ '/images/headshot-2026-320.jpg' | relative_url }} 320w, {{ '/images/headshot-2026-640.jpg' | relative_url }} 640w"
+          sizes="10rem"
+          alt="Tandem J. Young"
+          width="1000" height="1250"
+          loading="eager"
+        >
+      </picture>
+    </figure>
+    <div>
+      <h2 class="kicker">About</h2>
+      <p>
+        I&rsquo;m Tandem Young, an applied economist working across academia and practice. I build spatial and
+        econometric evidence for organizations including NORC at the University of Chicago, Heartland Forward,
+        and the Arkansas Game and Fish Commission.
+      </p>
+      <a class="edit" href="{{ 'about.html' | relative_url }}">More about me<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="home-work">
+    <h2 class="kicker">Selected work</h2>
+    <div class="entry-list entry-list--numbered">
+      <article class="entry">
+        <h3>Economic burden of mental health &amp; substance use disorders</h3>
+        <span class="meta">NORC at the University of Chicago &middot; 2026 &middot; Co-author</span>
+        <p>Quantifying the <span class="tnum">$107.3B</span> annual U.S. economic burden, with Heartland-region and Arkansas detail.</p>
+        <a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </article>
+      <article class="entry">
+        <h3>Economic contributions of medical residencies to Arkansas</h3>
+        <span class="meta">Heartland Forward &middot; 2025 &middot; Co-author</span>
+        <p>Modeling roughly <span class="tnum">$465M</span> in economic activity from GME expansion &mdash; analysis that contributed to a <span class="tnum">$7.5M</span> state appropriation.</p>
+        <a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </article>
+      <article class="entry">
+        <h3>Working papers in spatial &amp; regional economics</h3>
+        <span class="meta">University of Arkansas &middot; ongoing</span>
+        <p>Public lands and property values, defense industrial geography, travel-cost demand for national parks, and peer effects.</p>
+        <a class="edit" href="{{ 'research.html' | relative_url }}">All research<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </article>
     </div>
   </div>
 </section>

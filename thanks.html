@@ -6,15 +6,17 @@ sitemap: false
 ---
 
 <section class="cv">
-  <p class="home-eyebrow">Message sent</p>
-  <h1 class="page-title">Thanks — your message is on its way</h1>
-  <p class="lede">
-    I read every inquiry myself and will reply personally, usually within a couple of business days.
-    In the meantime, feel free to look through my research and portfolio.
-  </p>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <p class="kicker">Message sent</p>
+      <h1 class="page-title">Thanks &mdash; your message is on its way</h1>
+      <p class="standfirst">I read every inquiry myself and will reply personally, usually within a couple of business days.</p>
+    </div>
+  </div>
+  <p>In the meantime, feel free to look through my research and portfolio.</p>
   <p>
-    <a href="{{ '/' | relative_url }}" class="btn btn-primary">Back to home</a>
     <a href="{{ 'portfolio.html' | relative_url }}" class="btn">View portfolio</a>
     <a href="{{ 'research.html' | relative_url }}" class="btn">Research</a>
   </p>
+  <p><a href="{{ '/' | relative_url }}" class="edit">Back to home<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
 </section>

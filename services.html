@@ -5,174 +5,230 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
 ---
 
 <section id="services" class="services">
-  <div class="services-header">
-    <h1 class="page-title">Services</h1>
-    <p class="services-lede">
-      I help research organizations, policy groups, and nonprofits turn complex data into
-      clear, defensible insights — from evaluation design to final deliverables. My niche is
-      spatial and regional economic-impact analysis and health-economics burden modeling for
-      agencies, foundations, and health systems.
-    </p>
+  <div class="masthead">
+    {% include isolines.svg %}
+    <div class="masthead-inner">
+      <p class="kicker">Consulting &amp; applied analysis</p>
+      <h1 class="page-title">Services</h1>
+      <p class="standfirst">
+        I help research organizations, policy groups, and nonprofits turn complex data into
+        clear, defensible insights&nbsp;— specializing in spatial and regional economic-impact
+        analysis and health-economics burden modeling.
+      </p>
+      <p class="svc-jump"><a class="edit" href="#contact">Request a consultation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+    </div>
   </div>
 
-  <!-- How it works -->
-  <div class="process">
-    <h2 class="section-heading">How it works</h2>
-    <ol class="process-steps">
+  <!-- 1. Who it is for, and what I do. Two lists; on wide screens each need
+       sits level with the offering that answers it (the rows are shared).
+       Keep the lists the same length; the shared rows hold up to eight. -->
+  <div class="svc-fit">
+    <h2 class="kicker svc-fit-head">Good fit if you need…</h2>
+    <ul class="svc-needs" role="list">
+      <li>Findings translated for boards, funders, or policymakers</li>
+      <li>Grant-ready analysis and reporting</li>
+      <li>Maps and regional data for community planning</li>
+      <li>Research that holds up to peer review</li>
+    </ul>
+
+    <h2 class="kicker svc-offers-head">What I can help with</h2>
+    <ul class="svc-offers" role="list">
       <li>
-        <h3>Intro call</h3>
-        <p>A free 30-minute call to understand your question, your data, the timeline, and any constraints.</p>
+        <h3>Economic &amp; policy analysis</h3>
+        <p>Program evaluation, impact assessment, and translating findings for stakeholders and funders.</p>
       </li>
       <li>
-        <h3>Scoped proposal</h3>
-        <p>A short written proposal with the approach, deliverables, timeline, and a fixed price — no surprises.</p>
+        <h3>Data analytics &amp; visualization</h3>
+        <p>Interactive dashboards, grant reporting, and exploratory analysis that supports decision-making.</p>
       </li>
       <li>
-        <h3>Analysis</h3>
-        <p>Transparent, reproducible work with checkpoints along the way so you stay in the loop.</p>
+        <h3>Spatial &amp; regional analysis</h3>
+        <p>Community mapping, service-area analysis, and regional economic comparisons.</p>
       </li>
       <li>
-        <h3>Deliverable &amp; walkthrough</h3>
-        <p>Final memo, model, or visuals — plus a live walkthrough and the documented code behind it.</p>
+        <h3>Reproducible workflows</h3>
+        <p>Transparent methods, documented pipelines, and outputs ready for peer review or audits.</p>
       </li>
-    </ol>
+    </ul>
   </div>
 
-  <!-- Selected work / case studies -->
-  <div class="case-studies">
-    <h2 class="section-heading">Selected work</h2>
-    <div class="project-grid">
-      <article class="project-card">
+  <!-- 2. The proof: selected work, then the clients. On wide screens each
+       case's title runs across both tracks, with its sourced figure beside
+       the account of the work; the clients take the same row. -->
+  <div class="svc-proof">
+    <h2 class="kicker">Selected work</h2>
+    <div class="svc-cases">
+      <article class="svc-case">
         <h3>Economic burden of mental health &amp; substance use disorders</h3>
-        <p class="project-org">NORC at the University of Chicago · 2026</p>
-        <p>
-          Co-authored the national economic-burden estimate ($107.3B/yr) with regional detail
-          for the Heartland and Arkansas — used to inform mental-health policy and funding conversations.
+        <p class="meta">NORC at the University of Chicago · 2026</p>
+        <p class="svc-figure">
+          <span class="svc-figure-value tnum" aria-hidden="true">$107.3B</span>
+          <span class="svc-figure-label">Estimated annual economic burden, United&nbsp;States</span>
         </p>
-        <div class="project-links">
-          <a class="btn" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary</a>
+        <div class="svc-case-body">
+          <p>
+            Co-authored the national economic-burden estimate ($107.3B/yr) with regional detail
+            for the Heartland and Arkansas&nbsp;— used to inform mental-health policy and funding conversations.
+          </p>
+          <a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="svc-case">
         <h3>Economic contributions of medical residencies</h3>
-        <p class="project-org">Heartland Forward · 2025</p>
-        <p>
-          Modeled that adding 275 residents over six years could generate roughly $465M in economic
-          activity — analysis that supported $7.5M in state graduate-medical-education funding.
+        <p class="meta">Heartland Forward · 2025</p>
+        <p class="svc-figure">
+          <span class="svc-figure-value tnum" aria-hidden="true">$465M</span>
+          <span class="svc-figure-label">Modeled economic activity, Arkansas</span>
         </p>
-        <div class="project-links">
-          <a class="btn" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary</a>
+        <div class="svc-case-body">
+          <p>
+            Modeled that adding 275 residents over six years could generate roughly $465M in economic
+            activity&nbsp;— analysis that supported $7.5M in state graduate-medical-education funding.
+          </p>
+          <a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
         </div>
       </article>
 
       <!-- TODO (placeholder): add 1–2 more case studies from your other engagements
            (e.g. Colorado DOT wildlife crossings, Arkansas Game & Fish, Peel Compton Foundation).
-           Pattern per card: client → what you did → quantified outcome → optional link.
-      <article class="project-card">
+           Pattern per case: client → what you did → quantified outcome → optional link.
+           The figure is optional and only for a sourced number. Screen readers skip its
+           value, so state the number in the sentence too; they do read its caption, so
+           put anything the sentence leaves out (such as the place) there. With no sourced
+           number, delete the svc-figure paragraph.
+           Delete the link if the project has no summary page.
+      <article class="svc-case">
         <h3>[Project title]</h3>
-        <p class="project-org">[Client] · [Year]</p>
-        <p>[What you did and the quantified outcome.]</p>
+        <p class="meta">[Client] · [Year]</p>
+        <p class="svc-figure">
+          <span class="svc-figure-value tnum" aria-hidden="true">[Figure]</span>
+          <span class="svc-figure-label">[What the figure measures]</span>
+        </p>
+        <div class="svc-case-body">
+          <p>[What you did and the quantified outcome.]</p>
+          <a class="edit" href="{{ '[summary-page].html' | relative_url }}">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        </div>
       </article>
       -->
     </div>
-  </div>
 
-  <!-- Testimonials — TEMPLATE, intentionally commented out. Do NOT ship a placeholder quote.
-       When you have a real, attributed quote, uncomment this block and fill it in. -->
-  <!--
-  <div class="testimonials">
-    <h2 class="section-heading">What clients say</h2>
-    <figure class="testimonial">
-      <blockquote>"[One or two sentences in the client's words about the work and its impact.]"</blockquote>
-      <figcaption>— [Name], [Title], [Organization]</figcaption>
-    </figure>
-  </div>
-  -->
-
-  <div class="social-proof">
-    <p><strong>Organizations I’ve worked with:</strong></p>
-    <ul class="client-list">
-      <li>Heartland Forward</li>
-      <li>NORC at the University of Chicago</li>
-      <li>Peel Compton Foundation</li>
-      <li>Mental Health America</li>
-      <li>Colorado Department of Transportation</li>
-      <li>Arkansas Center for Women and Infant Health</li>
-      <li>Arkansas Game and Fish Commission</li>
-      <li>Arisa Health</li>
-      <li>The Blue &amp; You Foundation for a Healthier Arkansas</li>
-    </ul>
-  </div>
-
-  <div class="services-grid">
-    <!-- Left column: offerings -->
-    <div class="services-left">
-      <div class="card">
-        <h2>What I can help with</h2>
-        <ul class="service-list">
-          <li>
-            <strong>Economic &amp; policy analysis</strong><br>
-            Program evaluation, impact assessment, and translating findings for stakeholders and funders.
-          </li>
-          <li>
-            <strong>Data analytics &amp; visualization</strong><br>
-            Interactive dashboards, grant reporting, and exploratory analysis that supports decision-making.
-          </li>
-          <li>
-            <strong>Spatial &amp; regional analysis</strong><br>
-            Community mapping, service-area analysis, and regional economic comparisons.
-          </li>
-          <li>
-            <strong>Reproducible workflows</strong><br>
-            Transparent methods, documented pipelines, and outputs ready for peer review or audits.
-          </li>
-        </ul>
-      </div>
-
-      <div class="services-cards">
-        <div class="card">
-          <h2>Typical deliverables</h2>
-          <ul>
-            <li>One-page memo or briefing deck</li>
-            <li>Clean dataset + code (Python/R) with README</li>
-            <li>Visualizations (maps, charts) + interpretation</li>
-            <li>Model outputs + sensitivity checks</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2>Tools</h2>
-          <ul>
-            <li>Python (pandas, geopandas, scikit-learn)</li>
-            <li>R (tidyverse, sf)</li>
-            <li>Stata / SQL</li>
-            <li>GitHub for reproducibility</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Engagement &amp; pricing</h2>
-        <div class="quick-facts">
-          <div><strong>Structure:</strong> Project-based, scoped to a fixed written proposal after a free intro call.</div>
-          <div><strong>Timeline:</strong> Agreed up front in the proposal and matched to your deadline.</div>
-          <div><strong>Pricing:</strong> A fixed project fee scoped to your budget, with an hourly option for smaller analyses.</div>
-          <div><strong>Availability:</strong> A limited number of engagements at a time, alongside my doctoral research.</div>
-        </div>
-        <p class="form-note">Consulting work is independent of my role at the University of Arkansas.</p>
-      </div>
+    <!-- Testimonials — TEMPLATE, intentionally commented out. Do NOT ship a placeholder quote.
+         When you have a real, attributed quote, uncomment this block and fill it in. -->
+    <!--
+    <h2 class="kicker svc-quote-head">What clients say</h2>
+    <div class="svc-quote">
+      <figure class="testimonial">
+        <blockquote>“[One or two sentences in the client’s words about the work and its impact.]”</blockquote>
+        <figcaption>— [Name], [Title], [Organization]</figcaption>
+      </figure>
     </div>
+    -->
 
-    <!-- Right column: contact / form -->
-    <aside class="services-right" id="contact">
-      <div class="card form-card">
-        <h2>Request a consultation</h2>
-        <p class="form-subtext">
-          Share a little context and I’ll follow up.
+    <h2 class="kicker svc-clients-head">Selected clients</h2>
+    <div class="svc-clients">
+      <p class="svc-figure">
+        <span class="svc-figure-value tnum">9</span>
+        <span class="svc-figure-label">Client organizations served, 2022&ndash;present</span>
+      </p>
+      <ul class="svc-roster" role="list">
+        <li>Heartland Forward</li>
+        <li>NORC at the University of Chicago</li>
+        <li>Peel Compton Foundation</li>
+        <li>Mental Health America</li>
+        <li>Colorado Department of Transportation</li>
+        <li>Arkansas Center for Women and Infant Health</li>
+        <li>Arkansas Game and Fish Commission</li>
+        <li>Arisa Health</li>
+        <li>The Blue &amp; You Foundation for a Healthier Arkansas</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. The engagement, step by step. Each step carries the terms, tools or
+       deliverables that belong to it, instead of a separate pricing block. -->
+  <div class="svc-process">
+    <h2 class="kicker">Engagement &amp; pricing</h2>
+    <ol class="svc-steps" role="list">
+      <li>
+        <div class="svc-step">
+          <h3>Intro call</h3>
+          <p>A free 30-minute call to understand your question, your data, the timeline, and any constraints.</p>
+        </div>
+        <dl class="svc-terms">
+          <dt>Structure</dt>
+          <dd>Project-based, scoped to a fixed written proposal after a free intro call.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="svc-step">
+          <h3>Scoped proposal</h3>
+          <p>A short written proposal with the approach, deliverables, timeline, and a fixed price&nbsp;— no surprises.</p>
+        </div>
+        <dl class="svc-terms">
+          <dt>Timeline</dt>
+          <dd>Agreed up front in the proposal and matched to your deadline.</dd>
+          <dt>Pricing</dt>
+          <dd>A fixed project fee scoped to your budget, with an hourly option for smaller analyses.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="svc-step">
+          <h3>Analysis</h3>
+          <p>Transparent, reproducible work with checkpoints along the way so you stay in the loop.</p>
+        </div>
+        <dl class="svc-terms">
+          <dt>Tools</dt>
+          <dd>
+            <ul class="svc-items" role="list">
+              <li>Python (pandas, geopandas, scikit-learn)</li>
+              <li>R (tidyverse, sf)</li>
+              <li>Stata / SQL</li>
+              <li>GitHub for reproducibility</li>
+            </ul>
+          </dd>
+        </dl>
+      </li>
+      <li>
+        <div class="svc-step">
+          <h3>Deliverable &amp; walkthrough</h3>
+          <p>Final memo, model, or visuals&nbsp;— plus a live walkthrough and the documented code behind it.</p>
+        </div>
+        <dl class="svc-terms">
+          <dt>Typical deliverables</dt>
+          <dd>
+            <ul class="svc-items" role="list">
+              <li>One-page memo or briefing deck</li>
+              <li>Clean dataset + code (Python/R) with README</li>
+              <li>Visualizations (maps, charts) + interpretation</li>
+              <li>Model outputs + sensitivity checks</li>
+            </ul>
+          </dd>
+        </dl>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 4. The destination: the page's one alt band, running into the footer.
+       The ask and the practice's terms on the left, the form on the right. -->
+  <div class="svc-contact band--alt" id="contact">
+    <div class="svc-contact-grid">
+      <div class="svc-contact-intro">
+        <h2 class="kicker">Request a consultation</h2>
+        <p class="svc-contact-lede">Share a little context and I’ll follow up.</p>
+        <p class="svc-contact-note">
+          I read every inquiry myself and reply personally, usually within a couple of business days.
+          Your details are used only to respond to you and are never shared.
         </p>
+        <dl class="svc-terms svc-practice">
+          <dt>Availability</dt>
+          <dd>A limited number of engagements at a time, alongside my doctoral research.</dd>
+        </dl>
+        <p class="svc-aside">Consulting work is independent of my role at the University of Arkansas.</p>
+      </div>
 
-        <form action="https://formspree.io/f/mqazkkrq" method="POST">
+      <div class="svc-contact-main">
+        <form class="svc-form" action="https://formspree.io/f/mqazkkrq" method="POST">
           <!-- Redirect to a branded thank-you page after submit -->
           <input type="hidden" name="_next" value="{{ '/thanks.html' | absolute_url }}">
           <input type="hidden" name="_subject" value="New consultation request from tandemyoung.com">
@@ -197,34 +253,25 @@ description: "Economic and spatial analysis consulting by Tandem J. Young — pr
           <button type="submit" class="btn btn-primary">Send message</button>
         </form>
 
-        <p class="form-note">
-          I read every inquiry myself and reply personally, usually within a couple of business days.
-          Your details are used only to respond to you and are never shared.
-        </p>
-
-        <div class="quick-facts contact-info">
-          <div><strong>Email:</strong> <a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></div>
+        <dl class="svc-direct">
           <div>
-            <strong>LinkedIn:</strong>
-            <a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">
-              tandemyoung
-            </a>
+            <dt>Email</dt>
+            <dd><a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></dd>
           </div>
           <!-- TODO (placeholder): add a booking link for higher-intent leads once you set one up, e.g.:
-          <div><strong>Book a call:</strong> <a href="https://cal.com/your-handle" target="_blank" rel="noopener noreferrer">Schedule an intro call</a></div>
+          <div>
+            <dt>Book a call</dt>
+            <dd><a href="https://cal.com/your-handle" target="_blank" rel="noopener noreferrer">Schedule an intro call</a></dd>
+          </div>
           -->
-        </div>
+        </dl>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>Good fit if you need…</h2>
-        <ul>
-          <li>Grant-ready analysis and reporting</li>
-          <li>Research that holds up to peer review</li>
-          <li>Maps and regional data for community planning</li>
-          <li>Findings translated for boards, funders, or policymakers</li>
-        </ul>
-      </div>
-    </aside>
+    <p class="next-step">Want to see more of the work first? <a class="edit" href="{{ 'portfolio.html' | relative_url }}">Browse the full portfolio<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
   </div>
 </section>
