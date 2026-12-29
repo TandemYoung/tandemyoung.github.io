@@ -6,6 +6,7 @@ description: "Selected applied-economics projects and policy reports by Tandem J
 
 <section id="portfolio" class="portfolio">
   <div class="masthead">
+    {% include isolines.svg %}
     <div class="masthead-inner">
       <p class="kicker">Reports &amp; applied projects</p>
       <h1 class="page-title">Portfolio</h1>
@@ -13,55 +14,122 @@ description: "Selected applied-economics projects and policy reports by Tandem J
     </div>
   </div>
 
-  <div class="project-grid">
+  <!-- The record, set as a ledger, newest first: one list item per report or
+       project, with a hairline between them. Each entry opens with its title,
+       then its dateline (year and client) and kind of work, its sourced
+       figures, the sentence and the links. A template for a new entry sits at
+       the top of the list. -->
+  <div class="pf-record">
+    <h2 class="kicker">Work by year</h2>
+    <ol class="pf-ledger" role="list">
 
-    <article class="project-card">
-      <h2>Economic Burden of Mental Health and Substance Use Disorders</h2>
-      <p class="project-org">NORC at the University of Chicago · 2026</p>
-      <p>
-        Co-authored report quantifying the $107.3 billion annual economic burden of mental health and
-        substance use disorders in the U.S., with focused analysis on the Heartland region ($11.2B) and
-        Arkansas (≈$0.7B).
-      </p>
+      <!-- TEMPLATE for a new entry: the comment below holds one whole list
+           item. Entries run newest first, so a new entry goes above the first
+           entry that is older than it: here, at the top, if it is the newest.
+           Either uncomment the template in place (delete the two lines that
+           open and close its comment), or copy the list item to where the
+           entry belongs, which keeps the template for next time. Then fill
+           in every bracket.
+           - [slug]: a short name that no other entry uses, like burden or
+             residencies below. Replace it in all four places: the article's
+             aria-labelledby, the title's id, and both links'
+             aria-describedby.
+           - [Year] goes in twice: in datetime="" and as the text.
+           - Kind of work: two to four tags.
+           - Figures are optional: at most three, and only for sourced numbers
+             that the sentence states. Keep each value no longer than $107.3B
+             or ≈$465M, so it fits its column. The figure list is hidden from
+             screen readers, so the sentence must carry every number shown and
+             what it measures. With no such number, delete the whole figure
+             list.
+           - Add pf-flow to the figure list only for two figures where the
+             first leads to the second: an arrow then joins them.
+           - Delete the PDF item if there is no PDF, and the summary item if
+             there is no summary page (and the whole link list if neither). -->
+      <!--
+      <li>
+        <article class="pf-entry" aria-labelledby="pf-[slug]">
+          <h3 class="pf-title" id="pf-[slug]">[Title]</h3>
+          <div class="pf-side">
+            <p class="pf-dateline"><time class="pf-year tnum" datetime="[Year]">[Year]</time> <span class="pf-client">[Client]</span></p>
+            <ul class="pf-tags" role="list" aria-label="Kind of work">
+              <li>[Tag]</li>
+              <li>[Tag]</li>
+            </ul>
+          </div>
+          <ul class="pf-figures" aria-hidden="true">
+            <li><span class="pf-figure-value tnum">[Figure]</span> <span class="pf-figure-label">[What the figure measures]</span></li>
+          </ul>
+          <p class="pf-account">[One sentence: what the work did and found, with every number shown above.]</p>
+          <ul class="pf-links" role="list">
+            <li><a class="edit" href="{{ '[summary-page].html' | relative_url }}" aria-describedby="pf-[slug]">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            <li><a class="edit" href="{{ '/assets/reports/[file].pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="pf-[slug]">Download the report (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+          </ul>
+        </article>
+      </li>
+      -->
 
-      <ul class="project-tags">
-        <li>Health Economics</li>
-        <li>Economic Burden Analysis</li>
-        <li>Regional Research</li>
-        <li>Mental Health Policy</li>
-      </ul>
+      <li>
+        <article class="pf-entry" aria-labelledby="pf-burden">
+          <h3 class="pf-title" id="pf-burden">Economic Burden of Mental Health and Substance Use Disorders</h3>
+          <div class="pf-side">
+            <p class="pf-dateline"><time class="pf-year tnum" datetime="2026">2026</time> <span class="pf-client">NORC at the University of Chicago</span></p>
+            <ul class="pf-tags" role="list" aria-label="Kind of work">
+              <li>Health Economics</li>
+              <li>Economic Burden Analysis</li>
+              <li>Regional Research</li>
+              <li>Mental Health Policy</li>
+            </ul>
+          </div>
+          <ul class="pf-figures" aria-hidden="true">
+            <li><span class="pf-figure-value tnum">$107.3B</span> <span class="pf-figure-label">Annual economic burden, United&nbsp;States</span></li>
+            <li><span class="pf-figure-value tnum">$11.2B</span> <span class="pf-figure-label">Heartland region</span></li>
+            <li><span class="pf-figure-value tnum">≈$0.7B</span> <span class="pf-figure-label">Arkansas</span></li>
+          </ul>
+          <p class="pf-account">Co-authored report quantifying the $107.3&nbsp;billion annual economic burden of mental health and substance use disorders in the U.S., with focused analysis on the Heartland region ($11.2B) and Arkansas (≈$0.7B).</p>
+          <ul class="pf-links" role="list">
+            <li><a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}" aria-describedby="pf-burden">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            <li><a class="edit" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="pf-burden">Download the report (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+          </ul>
+        </article>
+      </li>
 
-      <div class="project-links">
-        <a class="btn" href="{{ 'mh-sud-burden-report.html' | relative_url }}">Read the summary</a>
-        <a class="btn" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}"
-           target="_blank" rel="noopener noreferrer">Download report (PDF)</a>
-      </div>
-    </article>
+      <li>
+        <article class="pf-entry" aria-labelledby="pf-residencies">
+          <h3 class="pf-title" id="pf-residencies">Economic Contributions of Medical Residencies to Arkansas</h3>
+          <div class="pf-side">
+            <p class="pf-dateline"><time class="pf-year tnum" datetime="2025">2025</time> <span class="pf-client">Heartland Forward</span></p>
+            <ul class="pf-tags" role="list" aria-label="Kind of work">
+              <li>Applied Economics</li>
+              <li>Policy Analysis</li>
+              <li>Economic Modeling</li>
+              <li>Health Workforce</li>
+            </ul>
+          </div>
+          <ul class="pf-figures pf-flow" aria-hidden="true">
+            <li><span class="pf-figure-value tnum">275</span> <span class="pf-figure-label">Residents added over six years (modeled)</span></li>
+            <li><span class="pf-figure-value tnum">≈$465M</span> <span class="pf-figure-label">Estimated additional economic activity</span></li>
+          </ul>
+          <p class="pf-account">Co-authored report estimating that expanding graduate medical education&nbsp;— adding 275&nbsp;residents over six years&nbsp;— could generate roughly $465M in additional economic activity, analysis that supported $7.5M in state GME funding.</p>
+          <ul class="pf-links" role="list">
+            <li><a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}" aria-describedby="pf-residencies">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            <li><a class="edit" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="pf-residencies">Download the report (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+          </ul>
+        </article>
+      </li>
 
-    <article class="project-card">
-      <h2>Economic Contributions of Medical Residencies to Arkansas</h2>
-      <p class="project-org">Heartland Forward · 2025</p>
-      <p>
-        Co-authored report estimating that expanding graduate medical education — adding 275 residents over
-        six years — could generate roughly $465M in additional economic activity, analysis that supported
-        $7.5M in state GME funding.
-      </p>
-
-      <ul class="project-tags">
-        <li>Applied Economics</li>
-        <li>Policy Analysis</li>
-        <li>Economic Modeling</li>
-        <li>Health Workforce</li>
-      </ul>
-
-      <div class="project-links">
-        <a class="btn" href="{{ 'medical-residencies-report.html' | relative_url }}">Read the summary</a>
-        <a class="btn" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}"
-           target="_blank" rel="noopener noreferrer">Download report (PDF)</a>
-      </div>
-    </article>
-
+    </ol>
   </div>
 
-  <p class="next-step">Need work like this for your organization? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  <!-- The close: the page's one alt band, running into the footer, and its
+       one solid accent button. On paper it prints as the one-line next step. -->
+  <div class="pf-close band--alt">
+    <div class="pf-close-grid">
+      <h2 class="kicker">Consulting</h2>
+      <div class="pf-close-body">
+        <p class="pf-close-lede">Need work like this for your organization?</p>
+        <p class="pf-close-action"><a class="cta" href="{{ 'services.html' | relative_url }}#contact">Start a conversation</a></p>
+      </div>
+    </div>
+  </div>
 </section>

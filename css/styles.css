@@ -547,7 +547,6 @@ section {
 .home-lede,
 .about-lede,
 .research-lede,
-.portfolio-lede,
 .teaching-lede,
 .blog-lede {
   max-width: var(--max-width-text);
@@ -846,7 +845,6 @@ form button:hover {
    The only boxed surface on the site is the .glance aside.
    ========================================================================== */
 .paper-card,
-.project-card,
 .post-card,
 .course-card {
   border: 0;
@@ -1946,67 +1944,204 @@ html:not(.js) .pdf-embed {
 }
 
 /* ==========================================================================
-   Portfolio
+   Portfolio: the record of the work
+   Services is the pitch; this page is the record, set as a publications
+   ledger, newest first: an ordered list, one report or project an item,
+   with a hairline between them. Each entry opens with its title, and its
+   identifiers follow it. Stacked (below 56.25em, and on paper) an entry
+   reads title, dateline (year and client), kind of work, sourced figures,
+   sentence, links. From 56.25em, on screen, it takes the shared 5/7
+   tracks: the sidehead (year, client, kind of work) in the narrow track,
+   its year on the title's first baseline, and the title, figures, sentence
+   and links down the wide one. The queries are in Responsive, under
+   "Portfolio". The page closes in its one alt band, which runs into the
+   footer.
    ========================================================================== */
 .portfolio {
   max-width: var(--max-width-content);
   margin: 0 auto;
+  padding-bottom: 0; /* the closing band runs into the footer */
 }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  margin-top: var(--sp-3);
+/* Page-scoped: when focus scrolls a control into view, it stops clear of
+   the fixed back-to-top button (3rem, var(--sp-5) from the window's foot),
+   which on a phone would otherwise cover the corner of the closing button */
+html:has(.portfolio) {
+  scroll-padding-bottom: calc(3rem + 2 * var(--sp-5));
 }
 
-.project-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  max-width: var(--max-width-text);
+/* Page-scoped: balanced lines, so the standfirst never ends on one word
+   ("research."), as it did at several widths and text sizes even with
+   pretty wrapping. Balance reaches six lines; beyond that (a phone at a
+   very large text size) lines wrap as normal. */
+.portfolio .standfirst {
+  text-wrap: balance;
 }
 
-.project-card h2,
-.project-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.2rem;
-  font-size: var(--fs-h3);
+/* A kicker over the first hairline, as on Home and Services */
+.pf-record {
+  margin-top: var(--sp-6); /* collapses with the masthead's 2.5rem: 4rem */
 }
 
-.project-org {
-  margin: 0 0 var(--sp-2);
-  color: var(--c-meta);
-  font-size: var(--fs-meta);
-  font-style: italic;
-}
-
-.project-tags {
+.pf-ledger {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: var(--sp-3) 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
 }
 
-.project-tags li {
-  background: var(--c-bg);
-  border: 1px solid var(--c-rule);
-  border-radius: var(--radius-md);
-  padding: 0.1rem 0.5rem;
-  font-size: var(--fs-meta);
-  color: var(--c-ink);
-}
-
-.project-links {
-  margin-top: auto;
-  padding-top: var(--sp-3);
+.pf-entry {
+  padding: 2rem 0 var(--sp-5);
   border-top: 1px solid var(--c-rule);
+}
+
+.pf-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  text-wrap: balance;
+}
+
+.pf-side {
+  margin-top: var(--sp-1);
+}
+
+/* The dateline: year and client as one phrase in the display face, both
+   at the client's size. Only the client's own spaces may break it, so the
+   year and its separator never end a line alone, and two lines balance. */
+.pf-dateline {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--c-navy);
+  white-space: nowrap;
+  text-wrap-style: balance;
+}
+
+.pf-client {
+  white-space: normal;
+}
+
+/* The separator: a no-break space and a middot, with empty alt text */
+.pf-year::after {
+  content: '\00a0\00b7';
+  content: '\00a0\00b7' / '';
+}
+
+/* The kind of work: a quiet list, no chips. Stacked, it runs inline with a
+   middot between tags. Each tag wraps whole; the separator hangs in the gap
+   before its tag, so at the start of a line it falls outside the list and
+   is clipped, and none dangles at a line's end. */
+.pf-tags {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-3);
+  column-gap: 1.1em;
+  list-style: none;
+  margin: var(--sp-1) 0 0;
+  padding: 0;
+  overflow-x: hidden; /* for engines without clip; the list never scrolls */
+  overflow-x: clip;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--c-meta);
+}
+
+.pf-tags li {
+  position: relative;
+}
+
+.pf-tags li + li::before {
+  content: '\00b7';
+  content: '\00b7' / '';
+  position: absolute;
+  right: 100%;
+  width: 1.1em;
+  text-align: center;
+}
+
+/* Sourced figures, set ahead of the sentence in Home's stat voice. Every
+   caption restates the sentence that follows, so the whole list is a
+   visual summary: the markup hides it from screen readers, which hear each
+   number once, in the sentence. Narrow, it sets as a small table, a figure
+   a line, the captions level with the values (or under them, at a very
+   large text size); from 37.5em, as three columns, which keep their places
+   from entry to entry. */
+.pf-figures {
+  display: grid;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+}
+
+.pf-figures li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+}
+
+.pf-figure-value {
+  flex: none;
+  min-width: 3.4em; /* the widest values ($107.3B, ≈$465M): captions line up */
+  font-family: var(--f-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+  white-space: nowrap; /* a number never splits */
+}
+
+.pf-figure-label {
+  flex: 1 1 9rem;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--c-meta);
+  text-wrap: balance;
+}
+
+.pf-account {
+  margin: var(--sp-4) 0 0;
+  max-width: var(--max-width-text);
+  text-wrap: pretty;
+}
+
+.pf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  list-style: none;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+}
+
+/* Inline-block, so each link's box is its whole line, 28px tall: a
+   target of at least 24px by its own size (WCAG 2.5.8), not by spacing */
+.pf-links a {
+  display: inline-block;
+}
+
+/* The close: the page's one alt band, flush with the footer. Its negative
+   margin cancels the container's bottom padding, as the masthead's cancels
+   the top (re-derived at 768px, in Responsive). */
+.pf-close {
+  margin-top: var(--space-section);
+  margin-bottom: calc(-1 * var(--sp-3));
+  padding-block: var(--sp-6) calc(var(--sp-6) + var(--sp-3));
+  border-bottom: 0;
+}
+
+.pf-close-lede {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--c-navy);
+  text-wrap: balance;
+}
+
+.pf-close-action {
+  margin: var(--sp-4) 0 0;
 }
 
 /* ==========================================================================
@@ -2436,10 +2571,6 @@ html:not(.js) .pdf-embed {
 }
 
 @media (max-width: 600px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
   .home-stats {
     grid-template-columns: 1fr;
   }
@@ -2628,6 +2759,232 @@ html:not(.js) .pdf-embed {
   }
 }
 
+/* Portfolio (portfolio.html). The ledger's switch is in em and screen
+   only, as on Services: a reader's larger default text size keeps the
+   stacked entry, and so does paper (see Print). The band's flush margin
+   follows the container's own 768px query. */
+@media (max-width: 768px) {
+  .pf-close {
+    margin-bottom: calc(-1 * var(--sp-2));
+  }
+}
+
+/* A window taller than the page: the record takes the slack, so the
+   closing band still meets the footer rather than stopping short of it.
+   main and the section become flex columns on this page alone. Flex items
+   keep both margins, so the record's top margin drops to var(--sp-4),
+   which with the masthead's var(--sp-5) keeps the 4rem between them.
+   Screen only: on paper the page stays plain blocks (see Print). */
+@media screen {
+  main:has(> .portfolio) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main:has(> .portfolio) > .portfolio {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* auto side margins would shrink it to fit */
+  }
+
+  main:has(> .portfolio) .pf-record {
+    flex: 1 0 auto;
+    margin-top: var(--sp-4);
+  }
+}
+
+/* A phone at a very large default text size (as on Services): a long
+   display word hyphenates rather than breaks. Titles keep their title
+   case, and Chrome will not hyphenate a capitalised word, so they step
+   down a size instead ("Contributions" is 5.9em wide, the page title's
+   "Portfolio" 3.5em at a larger size). So do the figure values, which
+   never split, and the button's label. Each longest word or number then
+   fits the column. */
+@media screen and (max-width: 17.5em) {
+  .portfolio :is(.pf-title, .pf-client, .pf-close-lede) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+
+  .portfolio .page-title {
+    font-size: 2.25rem;
+  }
+
+  .pf-title {
+    font-size: 1.25rem;
+  }
+
+  .pf-figure-value {
+    min-width: 0;
+    font-size: 1.5rem;
+  }
+
+  .pf-close .cta {
+    font-size: var(--fs-body);
+    padding-inline: var(--sp-3);
+  }
+}
+
+/* Not screen only: on paper the figures keep their columns too. That grid
+   is safe there, as an entry never breaks across pages. The values keep to
+   their columns; a caption may run on into the gap after it, to 0.75rem
+   short of the next column, so where the columns are narrowest (900px)
+   each caption still sets in two lines. */
+@media (min-width: 37.5em) {
+  .pf-figures {
+    --pf-gap: 2.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3) var(--pf-gap);
+  }
+
+  .pf-figures li {
+    display: block;
+  }
+
+  .pf-figure-value {
+    display: block;
+    min-width: 0;
+    font-size: var(--fs-h2);
+    line-height: 1;
+  }
+
+  .pf-figure-label {
+    display: block;
+    margin: var(--sp-1) calc(0.75rem - var(--pf-gap)) 0 0;
+  }
+
+  .pf-figures li:nth-child(3n) .pf-figure-label {
+    margin-right: 0; /* the last column: the track's edge */
+  }
+
+  /* The flow: an arrow leads from one figure to the next, as in the
+     summary pages' ImpactFlow. It is centred in the column gap and takes no
+     column of its own. It hangs on the value's box and is centred down it,
+     so it stays level with the numerals whatever their line height (a
+     reader's text-spacing override reaches the value, not the arrow). */
+  .pf-flow li:not(:last-child) .pf-figure-value {
+    position: relative;
+  }
+
+  .pf-flow li:not(:last-child) .pf-figure-value::after {
+    content: '\2192';
+    content: '\2192' / '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + var(--pf-gap) / 2);
+    display: flex;
+    align-items: center;
+    transform: translateX(-50%);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--c-meta);
+  }
+}
+
+@media screen and (min-width: 56.25em) {
+  /* The ledger row: the sidehead in the narrow track, and every other part
+     of the entry down the wide one, in source order. The sidehead spans
+     all the rows; when it is the taller side, its extra height falls to
+     the last, flexible row, so no gap opens between the parts beside it. */
+  .pf-entry,
+  .pf-close-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-5);
+    align-items: start;
+  }
+
+  .pf-entry {
+    grid-template-rows: repeat(4, auto) 1fr;
+    container: pf-entry / inline-size; /* for the figures (see below) */
+  }
+
+  .pf-side {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+
+  .pf-entry > :not(.pf-side) {
+    grid-column: 2;
+  }
+
+  /* The year takes the title's size and line height, so the two share a
+     first baseline; the client stands under it, on the title's line pitch,
+     and the kind of work lists one item a line */
+  .pf-dateline {
+    white-space: normal;
+  }
+
+  .pf-year,
+  .pf-client {
+    display: block;
+  }
+
+  .pf-year {
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+  }
+
+  .pf-year::after {
+    content: none;
+  }
+
+  .pf-client {
+    line-height: 1.8rem; /* the title's line pitch: it sits on its lines */
+  }
+
+  .pf-tags {
+    display: block;
+    margin-top: var(--sp-3);
+  }
+
+  .pf-tags li + li::before {
+    content: none;
+  }
+
+  /* The band's kicker hangs level with the capitals of the question */
+  .pf-close-grid > .kicker {
+    margin-top: 0.375rem;
+  }
+}
+
+/* The figures in the wide track need a wide enough entry, not only a wide
+   enough window. A large default text size reaches the two-track width
+   only once the column has met its 1040px cap, and the wide track is then
+   too narrow, in rem, for three figure columns: under a 48rem entry a
+   column falls below 7rem, short of the widest value and of a two-line
+   caption. There the figures keep the table they use below 37.5em, with
+   no arrow. At the default size the entry is never under 48.6rem. */
+@container pf-entry (max-width: 47.99rem) {
+  .pf-figures {
+    grid-template-columns: none;
+    gap: var(--sp-2);
+  }
+
+  .pf-figures li {
+    display: flex;
+  }
+
+  .pf-figure-value {
+    min-width: 3.4em;
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .pf-figure-label {
+    margin: 0;
+  }
+
+  .pf-flow li:not(:last-child) .pf-figure-value::after {
+    content: none;
+  }
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
@@ -2650,7 +3007,6 @@ html:not(.js) .pdf-embed {
   .btn-primary,
   .text-link::after,
   .paper-card,
-  .project-card,
   .post-card,
   .course-card,
   .svc-form input,
@@ -2859,5 +3215,79 @@ html:not(.js) .pdf-embed {
 
   .svc-process > h2.kicker {
     --svc-keep: 17rem;
+  }
+
+  /* Portfolio prints in its stacked form (the ledger's query is screen
+     only): title, dateline, kind of work, figures, sentence, links. It is
+     tightened so that on Letter the masthead, the kicker and the first
+     entry share page 1, and the second entry, the close and the footer
+     page 2. No entry is cut in two. */
+  .portfolio .masthead {
+    padding-block: var(--sp-4); /* with no fill to frame, only white space */
+    margin-bottom: var(--sp-4);
+  }
+
+  .pf-record {
+    margin-top: var(--sp-5);
+  }
+
+  .pf-entry {
+    padding-block: var(--sp-4) var(--sp-3);
+    break-inside: avoid;
+  }
+
+  .pf-figures,
+  .pf-account,
+  .pf-links {
+    margin-top: var(--sp-3);
+  }
+
+  /* On paper the close is the next-step line it stands in for: the
+     question and the link's label on one line, under the band's rule
+     (its fill does not print), clear of the footer's. */
+  .pf-close {
+    margin: var(--sp-4) 0 0;
+    padding: var(--sp-3) 0 var(--sp-4);
+    break-inside: avoid;
+  }
+
+  .pf-close .kicker {
+    display: none;
+  }
+
+  .pf-close-body > p {
+    display: inline;
+    margin: 0;
+  }
+
+  .pf-close-lede {
+    font-family: var(--f-body);
+    font-size: var(--fs-body);
+    color: var(--c-ink);
+  }
+
+  .pf-close .cta {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1.0625rem;
+    color: var(--c-navy);
+    text-decoration: underline;
+  }
+
+  /* Safari ignores break-after: avoid, so the kicker's box also reaches
+     over the first entry and cannot be split: near a page foot, the kicker
+     moves on with that entry (see Services). An entry prints whole, so the
+     reach is the first entry's printed height, its tallest in either
+     engine (Safari's, about 27.9rem on Letter and on A4). The value
+     follows the copy: if a longer entry comes first, raise it. Much more
+     and the kicker no longer fits under the masthead on an A4 page with
+     1in margins, and leaves page 1 to the masthead alone. */
+  .pf-record > h2.kicker {
+    --pf-keep: 28rem;
+    break-after: avoid;
+    break-inside: avoid;
+    padding-bottom: calc(var(--sp-3) + var(--pf-keep));
+    margin-bottom: calc(-1 * var(--pf-keep));
   }
 }
