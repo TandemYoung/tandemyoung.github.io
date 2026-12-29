@@ -391,11 +391,6 @@ textarea {
   border-top: 1px solid var(--c-rule);
 }
 
-/* Multi-line offering items breathe a little more between hairlines */
-.service-items li {
-  padding: var(--sp-3) 0;
-}
-
 /* ==========================================================================
    Header / Top Bar
    ========================================================================== */
@@ -552,7 +547,6 @@ section {
 .home-lede,
 .about-lede,
 .research-lede,
-.services-lede,
 .portfolio-lede,
 .teaching-lede,
 .blog-lede {
@@ -862,36 +856,6 @@ form button:hover {
   background: transparent;
 }
 
-/* Generic .card (about/services groups): unboxed content block */
-.card {
-  border: 0;
-  padding: 0;
-  background: transparent;
-}
-
-.card h2,
-.card h3 {
-  margin-top: 0;
-  margin-bottom: var(--sp-2);
-  font-size: var(--fs-h3);
-}
-
-/* A trailing margin would add to whatever spacing sits outside the card */
-.card > :last-child {
-  margin-bottom: 0;
-}
-
-/* Defaults for bare lists in a card. :where() keeps them at element
-   specificity, so a component list (.plain-list) inside a card wins. */
-:where(.card) ul {
-  margin: 0;
-  padding-left: var(--sp-4);
-}
-
-:where(.card) li {
-  margin-bottom: 0.3rem;
-}
-
 /* ==========================================================================
    Glance card & facts (aside with label/value grid)
    ========================================================================== */
@@ -929,52 +893,6 @@ form button:hover {
   margin: 0;
   font-size: var(--fs-meta);
   color: var(--c-ink);
-}
-
-/* ==========================================================================
-   Numbered steps (accent display numerals)
-   ========================================================================== */
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: var(--sp-4) 0 0;
-  display: grid;
-  gap: var(--sp-5);
-  counter-reset: step;
-  max-width: 40rem;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  column-gap: var(--sp-3);
-  row-gap: var(--sp-1);
-}
-
-.steps li::before {
-  counter-increment: step;
-  content: counter(step);
-  grid-column: 1;
-  grid-row: 1 / 3;
-  font-family: var(--f-display);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--c-accent);
-}
-
-.steps .t {
-  grid-column: 2;
-  font-family: var(--f-display);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  color: var(--c-navy);
-  margin: 0;
-}
-
-.steps li p {
-  grid-column: 2;
-  margin: 0;
 }
 
 /* ==========================================================================
@@ -1142,37 +1060,39 @@ form {
   margin: 0 auto;
 }
 
-.form-card label {
+/* The consultation form (services.html). Fields stay white on the alt band. */
+.svc-form label {
   display: block;
   margin-top: var(--sp-3);
   margin-bottom: var(--sp-1);
   font-weight: 600;
+  color: var(--c-navy);
 }
 
-.form-card input,
-.form-card textarea {
+.svc-form input,
+.svc-form textarea {
   width: 100%;
   padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--c-border-input);
   border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--c-ink);
   font: inherit;
+  /* A field scrolled to on focus (a failed submit, Shift+Tab) keeps its
+     label clear of the sticky header */
+  scroll-margin-top: 2.5em;
   transition: border-color var(--dur-fast) var(--ease-standard),
               box-shadow var(--dur-fast) var(--ease-standard);
 }
 
-.form-card input:focus,
-.form-card textarea:focus {
+.svc-form input:focus,
+.svc-form textarea:focus {
   border-color: var(--c-navy);
   box-shadow: 0 0 0 3px rgba(26, 43, 74, 0.14);
 }
 
-.form-card textarea {
+.svc-form textarea {
   resize: vertical;
-}
-
-.form-subtext {
-  color: var(--c-meta);
-  margin-top: 0;
 }
 
 .required-note {
@@ -1183,12 +1103,6 @@ form {
 
 .req {
   color: var(--c-accent);
-}
-
-.form-note {
-  margin-top: var(--sp-2);
-  color: var(--c-meta);
-  font-size: var(--fs-meta);
 }
 
 .hp-field {
@@ -1545,92 +1459,137 @@ tbody tr:nth-child(even) {
 }
 
 /* ==========================================================================
-   Services
+   Services: the engagement, start to finish
+   In reading order: who it is for, level with what I do; the proof (case
+   studies with their sourced figures, then the clients); the engagement,
+   each step carrying the terms, tools or deliverables that belong to it;
+   then the request, in the page's one alt band, which runs into the footer.
+   The sections share one two-track grid (5/7), the needs and offerings from
+   43.75em and the rest from 56.25em: the left track leads (a need, a
+   figure, a step, the ask) and the right track answers. The breakpoints
+   are in Responsive, under "Services".
    ========================================================================== */
 .services {
   max-width: var(--max-width-content);
   margin: 0 auto;
+  padding-bottom: 0; /* the contact band runs into the footer */
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: var(--sp-5);
-  align-items: start;
-  margin-top: var(--sp-4);
+.svc-jump {
+  margin: var(--sp-4) 0 0;
 }
 
-.services-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-3);
+/* Each section: a kicker over the first hairline, as on Home */
+.svc-fit {
+  margin-top: var(--sp-6); /* collapses with the masthead's 2.5rem: Home's 4rem */
 }
 
-/* The groups in each column are unboxed now, so they need their own rhythm:
-   each block stands clear of the one above it */
-.services-left > * + *,
-.services-right > * + * {
-  margin-top: var(--sp-5);
+.svc-proof,
+.svc-process {
+  margin-top: var(--space-section);
 }
 
-.service-list {
-  margin: 0;
-  padding-left: var(--sp-4);
-}
-
-.service-list li {
-  margin-bottom: var(--sp-2);
-}
-
-.social-proof {
-  margin-top: var(--sp-5);
-  padding: var(--sp-4) 0 0;
-  border-top: 1px solid var(--c-rule);
-}
-
-.social-proof p {
-  margin: 0 0 var(--sp-2);
-}
-
-.client-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
+.svc-needs,
+.svc-offers,
+.svc-roster,
+.svc-steps,
+.svc-items {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.client-list li {
-  color: var(--c-meta);
-  font-size: var(--fs-meta);
-  position: relative;
-  padding-left: var(--sp-3);
+/* 1. Needs (the reader's words, in italic) and offerings (the answers) */
+.svc-needs li,
+.svc-offers li {
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--c-rule);
 }
 
-.client-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--c-meta);
+.svc-needs li {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  color: var(--c-navy);
+  text-wrap: balance;
 }
 
-.contact-info {
-  margin-top: var(--sp-3);
-}
-
-.process,
-.case-studies,
-.testimonials {
+.svc-offers-head {
   margin-top: var(--sp-5);
 }
 
+.svc-offers h3,
+.svc-case h3,
+.svc-step h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-h3);
+  text-wrap: balance;
+}
+
+.svc-offers p,
+.svc-case-body p,
+.svc-step p {
+  margin: 0;
+  max-width: var(--max-width-text);
+  text-wrap: pretty;
+}
+
+/* 2. Proof. A case leads with its title and source, as on Home, then its
+   sourced figure beside the account of the work. The figure's value
+   repeats a number the sentence states, so the markup hides the value
+   (not its caption) from screen readers. The testimonial and the clients
+   sit in the same hairline rows. */
+.svc-case,
+.svc-quote,
+.svc-clients {
+  padding: 2rem 0;
+  border-top: 1px solid var(--c-rule);
+}
+
+.svc-case .meta {
+  margin: 0 0 var(--sp-4);
+}
+
+.svc-figure {
+  margin: 0 0 var(--sp-3);
+}
+
+.svc-figure-value {
+  display: block;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: 0.9; /* its cap height then tops out level with the text beside it */
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+
+.svc-figure-label {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--c-meta);
+  text-wrap: balance;
+}
+
+.svc-case .edit {
+  display: inline-block;
+  margin-top: var(--sp-3);
+}
+
+/* The proof's later kickers sit a step closer than a section's (4rem at
+   full width), so the clients still read as part of the proof */
+.svc-quote-head,
+.svc-clients-head {
+  margin-top: calc(var(--space-section) - var(--sp-5));
+}
+
+/* Testimonial: the template in services.html stays commented out until
+   there is a real, attributed quote. It takes the system's pull quote. */
 .testimonial {
-  margin: var(--sp-3) 0 0;
+  margin: 0;
   padding-left: var(--sp-4);
   border-left: 3px solid var(--c-accent);
 }
@@ -1648,6 +1607,162 @@ tbody tr:nth-child(even) {
   margin-top: var(--sp-2);
   color: var(--c-meta);
   font-size: var(--fs-meta);
+}
+
+/* The clients: the count (Home's stat), then the names in the display face,
+   a hairline above each */
+.svc-clients {
+  padding-bottom: 0; /* the names carry their own */
+}
+
+.svc-roster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--sp-5);
+}
+
+.svc-roster li {
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--c-rule);
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--c-navy);
+  text-wrap: balance;
+}
+
+/* 3. The engagement. The accent numeral hangs in the margin; it is
+   positioned rather than a grid track, so an entry also prints as a plain
+   block (as papers do) */
+.svc-steps {
+  counter-reset: step;
+}
+
+.svc-steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 2rem 0 2rem 3.25rem;
+  border-top: 1px solid var(--c-rule);
+}
+
+.svc-steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  content: counter(step, decimal-leading-zero) / '';
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Terms are set at body size: they are what the reader decides on. Their
+   labels are navy, as in .facts, so they never pass for section kickers. */
+.svc-terms {
+  margin: var(--sp-4) 0 0;
+}
+
+.svc-terms dt,
+.svc-direct dt {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-navy);
+}
+
+.svc-terms dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.svc-terms dd + dt {
+  margin-top: var(--sp-4);
+}
+
+/* Tools and deliverables stack plainly: the steps' rules separate rows,
+   not the lines inside a cell */
+.svc-items li + li {
+  margin-top: var(--sp-2);
+}
+
+/* 4. The destination: the alt band, flush with the footer. Its negative
+   margin cancels the container's bottom padding, as the masthead's cancels
+   the top (re-derived at 768px, in Responsive). The footer's accent rule
+   closes it. */
+.svc-contact {
+  margin-top: var(--space-section);
+  margin-bottom: calc(-1 * var(--sp-3));
+  padding-block: var(--space-section) var(--sp-5);
+  border-bottom: 0;
+}
+
+.svc-contact-lede {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--c-navy);
+  text-wrap: balance;
+}
+
+/* The promise is read before the fields; the practice's own terms follow.
+   The three keep one measure, so their right edges agree when the intro
+   has the full width: 44ch of the notes' 1rem text is about 39.5ch of
+   the term's larger body-size text. */
+.svc-contact-note {
+  margin: 0;
+  font-size: 1rem;
+  max-width: 44ch;
+}
+
+.svc-practice {
+  margin-top: var(--sp-5);
+  max-width: 39.5ch;
+}
+
+.svc-aside {
+  margin: var(--sp-3) 0 0;
+  font-size: 1rem;
+  color: var(--c-meta);
+  max-width: 44ch;
+}
+
+/* No cap of its own: the form keeps the global 600px, and the rule over the
+   channels then spans the column like the next-step rule below it */
+.svc-contact-main {
+  margin-top: var(--sp-5);
+}
+
+.svc-contact form {
+  margin: 0; /* the global rule centres a form in a wider column */
+}
+
+.svc-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-rule);
+}
+
+.svc-direct dd {
+  margin: 0;
+  overflow-wrap: anywhere; /* the address, at a large text size */
+}
+
+.svc-contact .next-step {
+  max-width: none; /* its rule closes the band across both tracks */
+  margin-top: var(--sp-6);
+}
+
+/* The link wraps as a unit, so a narrow line breaks after the question */
+.svc-contact .next-step .edit {
+  display: inline-block;
 }
 
 /* ==========================================================================
@@ -2261,6 +2376,10 @@ html:not(.js) .pdf-embed {
     margin-top: calc(-1 * (var(--space-section) + var(--sp-2)));
   }
 
+  .svc-contact {
+    margin-bottom: calc(-1 * var(--sp-2));
+  }
+
   .home-about {
     grid-template-columns: 1fr;
     gap: var(--sp-4);
@@ -2278,15 +2397,6 @@ html:not(.js) .pdf-embed {
 
   .about-cards {
     grid-template-columns: 1fr;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .services-cards {
-    grid-template-columns: 1fr;
-    row-gap: var(--sp-5); /* stacked groups keep the 40px rhythm */
   }
 
   .cv-frame {
@@ -2365,6 +2475,159 @@ html:not(.js) .pdf-embed {
   }
 }
 
+/* Services (services.html). In em, so a reader's larger default text size
+   keeps the single column, and screen only, so paper gets the single column
+   as well (see Print). The needs and offerings pair up first, since their
+   tracks hold short lines, and the roster's columns take the same tracks;
+   the cases, the clients, the steps and the band take the shared two
+   tracks from 56.25em. */
+
+/* A phone at a very large default text size (17.5em is narrower than any
+   phone at the normal size): the numeral stands above its title instead of
+   taking a column, and a long display word hyphenates rather than breaks */
+@media screen and (max-width: 17.5em) {
+  .svc-steps > li {
+    padding-left: 0;
+  }
+
+  .svc-steps > li::before {
+    position: static;
+    display: block;
+    margin-bottom: var(--sp-1);
+  }
+
+  /* Only display type, and only long words: body text always fits */
+  .services :is(h3, .svc-needs li, .svc-roster li) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+}
+
+@media screen and (min-width: 37.5em) {
+  .svc-steps > li {
+    padding-left: 4.25rem;
+  }
+
+  .svc-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 43.75em) {
+  /* Eight shared rows for four pairs: the spare rows are empty and take no
+     height, so a fifth pair still lands in a row of its own */
+  .svc-fit {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto repeat(8, auto);
+    column-gap: var(--sp-5);
+  }
+
+  .svc-fit-head {
+    grid-area: 1 / 1;
+  }
+
+  .svc-offers-head {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+
+  /* Both lists share the rows, so a need and its offering stay level */
+  .svc-needs,
+  .svc-offers {
+    grid-row: 2 / span 8;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .svc-needs {
+    grid-column: 1;
+  }
+
+  .svc-offers {
+    grid-column: 2;
+  }
+
+  /* The roster's two columns take the same 5/7 tracks as the lists above,
+     so no name's hairline crosses the gutter */
+  .svc-roster {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+@media screen and (min-width: 56.25em) {
+  .svc-case,
+  .svc-clients,
+  .svc-steps > li,
+  .svc-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-5);
+  }
+
+  /* A case's title and source run across both tracks; below them its
+     figure and the account of the work start level. The clients likewise:
+     the count beside the roster. */
+  .svc-case,
+  .svc-clients {
+    align-items: start;
+  }
+
+  .svc-case > h3,
+  .svc-case > .meta {
+    grid-column: 1 / -1;
+  }
+
+  .svc-case > .svc-figure {
+    grid-column: 1;
+  }
+
+  .svc-case-body {
+    grid-column: 2;
+  }
+
+  .svc-figure {
+    margin: 0;
+  }
+
+  /* The roster moves into the right track, one name a line until the
+     track holds two abreast (64em); the first name sits on the section's
+     hairline, level with the count */
+  .svc-roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-roster li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .svc-steps > li {
+    align-items: baseline;
+    padding-left: 0;
+  }
+
+  .svc-step {
+    padding-left: 4.25rem;
+  }
+
+  .svc-steps .svc-terms,
+  .svc-contact-main {
+    margin-top: 0;
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .svc-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-roster li:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
@@ -2386,11 +2649,12 @@ html:not(.js) .pdf-embed {
   .btn,
   .btn-primary,
   .text-link::after,
-  .card,
   .paper-card,
   .project-card,
   .post-card,
   .course-card,
+  .svc-form input,
+  .svc-form textarea,
   .back-to-top {
     transition: none;
   }
@@ -2468,5 +2732,132 @@ html:not(.js) .pdf-embed {
   .paper-list > *::before {
     position: absolute;
     left: 0;
+  }
+
+  /* Services prints in its single-column form (its layout queries are
+     screen only), with tighter spacing, and no entry or kicker cut from
+     what follows it. The form and the jump link are left off: an empty
+     form and an in-page link mean nothing on paper. The promise, the terms
+     and the address stay, and print together. */
+  .svc-jump,
+  .svc-form {
+    display: none;
+  }
+
+  .svc-proof,
+  .svc-process,
+  .svc-offers-head {
+    margin-top: var(--sp-5);
+  }
+
+  /* As on screen, the proof's later kickers sit closer than a section's */
+  .svc-quote-head,
+  .svc-clients-head {
+    margin-top: var(--sp-3);
+  }
+
+  .svc-needs li,
+  .svc-offers li {
+    padding-block: var(--sp-3);
+  }
+
+  .svc-case,
+  .svc-quote {
+    padding-block: var(--sp-4);
+  }
+
+  .svc-clients {
+    padding-top: var(--sp-4);
+  }
+
+  /* The names run two to a line as inline blocks, which neither engine
+     splits across pages (Safari cut a name in half in a multicol roster).
+     Each row is a line, so a page break leaves two rows on either side;
+     Safari applies orphans and widows only when they are set. */
+  .svc-roster {
+    display: block;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .svc-roster li {
+    display: inline-block;
+    width: 47%;
+    vertical-align: top;
+    padding-block: var(--sp-2);
+  }
+
+  .svc-roster li:nth-child(odd) {
+    margin-right: 4%;
+  }
+
+  .svc-steps > li {
+    padding: var(--sp-4) 0 var(--sp-4) 4.25rem;
+  }
+
+  .svc-steps > li::before {
+    top: var(--sp-4);
+  }
+
+  /* The band's fill does not print, so its rule keeps to the column like
+     the others */
+  .svc-contact {
+    margin-top: var(--sp-5);
+    margin-inline: 0;
+    padding: var(--sp-4) 0 0;
+  }
+
+  .svc-practice,
+  .svc-contact-main,
+  .svc-contact .next-step {
+    margin-top: var(--sp-4);
+  }
+
+  .svc-direct {
+    margin-top: 0;
+  }
+
+  .svc-needs li,
+  .svc-offers li,
+  .svc-case:not(:first-child),
+  .svc-case-body,
+  .svc-figure,
+  .svc-quote,
+  .svc-roster li,
+  .svc-steps > li,
+  .svc-contact-grid,
+  .svc-contact-intro,
+  .svc-direct,
+  .svc-contact .next-step {
+    break-inside: avoid;
+  }
+
+  .svc-clients .svc-figure {
+    break-after: avoid;
+  }
+
+  /* Safari ignores break-after: avoid, so each kicker's box also reaches
+     past its foot, over the first entry below it, and cannot be split: a
+     kicker near the foot of a page moves on with that entry. The negative
+     margin gives the space back. The reach covers the part of the first
+     entry that cannot break. The first case may break after its figure
+     (the other cases print whole), so "Selected work" reaches over a title
+     of up to two lines, the source and the figure, not the whole case;
+     "Engagement & pricing" reaches over the whole first step. The values
+     follow the copy: if that title or step grows, raise them. */
+  .services h2.kicker {
+    --svc-keep: 11rem;
+    break-after: avoid;
+    break-inside: avoid;
+    padding-bottom: calc(var(--sp-3) + var(--svc-keep));
+    margin-bottom: calc(-1 * var(--svc-keep));
+  }
+
+  .svc-proof > h2.kicker:first-child {
+    --svc-keep: 14.5rem;
+  }
+
+  .svc-process > h2.kicker {
+    --svc-keep: 17rem;
   }
 }
