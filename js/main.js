@@ -10,7 +10,7 @@
   // (Heroes and headings are intentionally never hidden.)
   // ---------------------------------------------------------------------------
   function initReveal() {
-    var els = document.querySelectorAll('.paper-card, .project-card, .post-card, .course-card');
+    var els = document.querySelectorAll('.paper-card, .post-card, .course-card');
     if (!els.length || !('IntersectionObserver' in window)) return;
 
     els.forEach(function (el) { el.setAttribute('data-reveal', ''); });
