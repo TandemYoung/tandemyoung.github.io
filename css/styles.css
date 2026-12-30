@@ -546,7 +546,6 @@ section {
 .lede,
 .home-lede,
 .about-lede,
-.research-lede,
 .teaching-lede,
 .blog-lede {
   max-width: var(--max-width-text);
@@ -844,7 +843,6 @@ form button:hover {
    Legacy card classes — recomposed as editorial entries.
    The only boxed surface on the site is the .glance aside.
    ========================================================================== */
-.paper-card,
 .post-card,
 .course-card {
   border: 0;
@@ -1336,124 +1334,272 @@ tbody tr:nth-child(even) {
 }
 
 /* ==========================================================================
-   Research
+   Research: the scholar's record, set as a bibliography
+   Services is the pitch and Portfolio the record of applied work; this page
+   is the scholarship, set as a reference list in one citation style across
+   its three groups: publications, working papers, work in progress. Each
+   group is a kicker over the first hairline, each reference a list item,
+   with a hairline between them. A reference reads as in an annotated
+   bibliography: its title; one citation line (date, authors, venue or
+   kind, status); a paper's methods and JEL codes; its links; then the
+   annotation, a paper's abstract as prose at the text measure or a
+   project's description. Status, methods and codes are type, never chips.
+   Where the group is wide enough (a container query, so a large default
+   text size keeps the stacked form), the reference takes a hanging indent,
+   as in a CV: its head becomes a grid of a narrow margin and the measure,
+   and down the margin, each on the first baseline of the line it belongs
+   to, stand the date (level with the title), the status (level with the
+   authors) and the labels of the methods and codes. The page closes in its
+   one alt band, which runs into the footer. The queries are in
+   Responsive, under "Research".
    ========================================================================== */
 .research {
+  /* The hanging indent: a narrow margin for the date and the status, then
+     the family's gutter. The margin widens with the group (cqi: a
+     hundredth of the query container), so at full width the reference
+     sits near the centre of the column, and the page's width is spent on
+     the margin and the measure rather than on a third column. */
+  --rs-margin: clamp(7rem, 18cqi, 11.5rem);
+  --rs-hang: calc(var(--rs-margin) + var(--sp-5));
   max-width: var(--max-width-content);
   margin: 0 auto;
+  padding-bottom: 0; /* the closing band runs into the footer */
 }
 
-/* Entries carry the hairlines; the heading stands clear above them */
-.section-heading {
+/* Page-scoped, as on Portfolio: when focus scrolls a control into view, it
+   stops clear of the fixed back-to-top button */
+html:has(.research) {
+  scroll-padding-bottom: calc(3rem + 2 * var(--sp-5));
+}
+
+/* Page-scoped, as on Portfolio: balanced lines. Chrome balances up to six
+   lines, and a phone can set the standfirst in seven, so its last two words
+   are also kept together (.rs-whole): it does not end on one word. A word
+   wider than the line (a very large text size under a text-spacing
+   override) breaks, rather than running out of the column. */
+.research .standfirst {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* A group: a kicker over the first hairline, as on Home, Services and
+   Portfolio. The first sits 4rem under the masthead (its margin collapses
+   with the masthead's 2.5rem), the others a section apart. Each group is
+   the container its references query. */
+.rs-group {
+  margin-top: var(--space-section);
+  container: rs-group / inline-size;
+}
+
+.masthead + .rs-group {
   margin-top: var(--sp-6);
-  margin-bottom: var(--sp-3);
 }
 
-.paper-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-
-.paper-card h3 {
-  margin-top: 0;
+/* The pointer to Portfolio leads the first group, under its kicker and
+   before the first hairline, so that a policy reader learns where the
+   reports' figures are before reading the citations */
+.rs-group > .kicker:has(+ .rs-note) {
   margin-bottom: var(--sp-2);
-  font-size: var(--fs-h3);
 }
 
-.paper-authors {
-  color: var(--c-meta);
-  font-size: var(--fs-meta);
-  margin: 0 0 0.3rem;
-}
-
-.paper-venue {
-  font-style: italic;
-  color: var(--c-meta);
-  font-size: var(--fs-meta);
-  margin: 0 0 var(--sp-2);
-}
-
-.paper-venue strong {
-  font-style: normal;
-}
-
-/* Legacy pill — reads as a working-paper status chip now */
-.paper-tag {
-  display: inline-block;
-  font-style: normal;
-  font-size: var(--fs-meta);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.35;
-  color: var(--c-navy);
-  background: transparent;
-  border: 1px solid var(--c-navy);
-  border-radius: var(--radius-sm);
-  padding: 0.1rem 0.5rem;
-  margin-left: 0.4rem;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-
-.paper-abstract {
-  line-height: 1.65;
+.rs-note {
+  max-width: var(--max-width-text);
   margin: 0 0 var(--sp-3);
-}
-
-.paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-3);
-}
-
-.wip-list {
-  padding-left: var(--sp-4);
-  line-height: 1.65;
-}
-
-.wip-list li {
-  margin-bottom: var(--sp-2);
-}
-
-.wip-list .wip-meta {
+  font-size: 1rem;
   color: var(--c-meta);
-  font-size: var(--fs-meta);
+  text-wrap: balance;
 }
 
-/* CV-style publications list (terse citations) */
-.pub-list {
+.rs-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--sp-3);
+}
+
+.rs-list > li {
+  border-top: 1px solid var(--c-rule);
+}
+
+/* A reference: the head (title, citation, methods and codes, links),
+   then the annotation. Stacked, it takes the column, up to the text
+   measure. */
+.rs-ref {
   max-width: var(--max-width-text);
+  padding: 2rem 0 var(--sp-5);
+  overflow-wrap: break-word; /* a long unit, at a very large text size */
 }
 
-.pub-list li {
-  line-height: 1.65;
-  padding-left: var(--sp-3);
-  border-left: 2px solid var(--c-rule);
+/* A deep link (research.html#rs-defense) stops with the reference's
+   hairline in view under the sticky header: the reference's top padding,
+   the hairline and air above it. The air is the larger step because the
+   header is taller than the page's scroll padding allows for when its
+   links wrap to a second row (a very large text size in a wide window) */
+.rs-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  text-wrap: balance;
+  scroll-margin-top: calc(2rem + 1px + var(--sp-4));
 }
 
-.pub-venue {
-  font-style: italic;
+/* The citation line: one run of the body face, a size under the abstract,
+   in balanced lines, every part in roman and in the line's own colour.
+   Stacked, the item the margin holds when there is room (the date, or for
+   undated work its status) leads the line, and the status closes it. */
+.rs-cite {
+  margin: var(--sp-2) 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* The parts of the line are the date, the authors, the venue or kind and
+   the status (undated work: the status, then the authors). The authors
+   and the venue share a wrapper, .rs-pub, which takes a line of its own
+   in the hanging form. The separators are drawn here, never typed: a
+   no-break space and a middot after each part but the last, with empty
+   alt text, so they are not read aloud. The no-break space binds the
+   middot to the word before it; the line may break at the space after
+   it, which the markup keeps (so copied text keeps its spacing). The
+   separator after the wrapper's last part is drawn inside that part. */
+.rs-cite > :not(.rs-pub):not(:last-child)::after,
+.rs-pub > :not(:last-child)::after,
+.rs-pub:not(:last-child) > :last-child::after {
+  content: '\00a0\00b7';
+  content: '\00a0\00b7' / '';
+}
+
+/* The venue or kind is kept whole on a line wherever a line can hold it,
+   and wraps within itself only where one cannot. The status is left to
+   wrap as words do: kept whole, it pulls the balanced line apart and
+   leaves the date alone on the first line on a phone. */
+.rs-venue {
+  display: inline-block;
+}
+
+/* A paper's methods and JEL codes, each field after its label, in tracked
+   capitals (half the kicker's tracking) at the meta size */
+.rs-facts {
+  margin: var(--sp-2) 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.rs-facts dt {
+  display: inline;
+  margin-right: 0.5em;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--c-meta);
 }
 
-.pub-links {
-  font-size: var(--fs-meta);
+.rs-facts dd {
+  display: inline;
+  margin: 0;
+}
+
+/* The methods: a list, run in as a phrase. Each method but the last ends
+   with its semicolon, typed inside the item in a span hidden from screen
+   readers, so that copied text keeps it and nothing extra is read aloud. */
+.rs-methods {
+  display: inline;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rs-methods li {
+  display: inline;
+}
+
+.rs-abstract {
+  margin: var(--sp-4) 0 0;
+  max-width: var(--max-width-text);
+  text-wrap: pretty;
+}
+
+/* Work in progress: the same reference at a lighter density, closer set,
+   with a smaller title, as it carries a line or two. The list sets the
+   density (:where keeps these at one class's weight), so an item copied
+   into another list takes that list's form. */
+:where(.rs-list--wip) .rs-ref {
+  padding-block: var(--sp-4) 1.75rem;
+}
+
+:where(.rs-list--wip) .rs-title {
+  font-size: 1.25rem;
+  scroll-margin-top: calc(var(--sp-4) + 1px + var(--sp-4));
+}
+
+/* A project's description, a size under the abstract, on the citation
+   line's pitch */
+.rs-desc {
+  margin: var(--sp-2) 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The links close the head, as a reference's address closes its citation */
+.rs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  list-style: none;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+}
+
+/* As on Portfolio: each link's box is its whole line, a target of at least
+   24px by its own size */
+.rs-links a {
+  display: inline-block;
+}
+
+/* A number kept whole with its sign (p = 0.003, F-35, 1993–2025) */
+.rs-nb {
   white-space: nowrap;
 }
 
-.pub-note {
-  margin-top: var(--sp-3);
-  font-size: var(--fs-meta);
-  color: var(--c-meta);
-  max-width: var(--max-width-text);
+/* A phrase kept whole on a line wherever a line can hold it, and wrapped
+   within itself only where one cannot, as the venue is: a hyphenated name
+   with its initial and its comma (R. Ramirez-Perez,), and the standfirst's
+   last two words. The comma sits inside, so it never starts a line. */
+.rs-whole {
+  display: inline-block;
+}
+
+/* The close: the page's one alt band, flush with the footer. Its negative
+   margin cancels the container's bottom padding, as the masthead's cancels
+   the top (re-derived at 768px, in Responsive). It holds the next step:
+   the question in the display face, the link under it, and no button. */
+.rs-close {
+  margin-top: var(--space-section);
+  margin-bottom: calc(-1 * var(--sp-3));
+  padding-block: var(--sp-6) calc(var(--sp-6) + var(--sp-3));
+  border-bottom: 0;
+  container: rs-close / inline-size;
+}
+
+.rs-close .next-step {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  max-width: none;
+}
+
+.rs-close-q {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--c-navy);
+  text-wrap: balance;
+}
+
+.rs-close .edit {
+  display: inline-block;
 }
 
 /* ==========================================================================
@@ -2985,6 +3131,165 @@ html:has(.portfolio) {
   }
 }
 
+/* Research (research.html). The band's flush margin follows the
+   container's own 768px query. */
+@media (max-width: 768px) {
+  .rs-close {
+    margin-bottom: calc(-1 * var(--sp-2));
+  }
+}
+
+/* A phone at a very large default text size, as on Services and
+   Portfolio: titles keep their title case, which Chrome will not
+   hyphenate, so they step down a size ("Contributions" then fits the
+   column, as does the page title's "Research"), and a long display word
+   hyphenates rather than breaks; so does the standfirst's "econometrics,",
+   which is wider than the column at this size. */
+@media screen and (max-width: 17.5em) {
+  .research .page-title {
+    font-size: 2.25rem;
+  }
+
+  .rs-title {
+    font-size: 1.25rem;
+  }
+
+  .rs-close-q {
+    font-size: var(--fs-h3);
+  }
+
+  .research :is(.standfirst, .rs-title, .rs-close-q) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+}
+
+/* The hanging indent needs a wide enough group, not only a wide enough
+   window, so it is a container query (as Portfolio's figures are): a large
+   default text size reaches the column's 1040px cap while the column is
+   still narrow in rem, and there the reference stays stacked. From 40rem
+   the measure beside the margin is at least 30rem. It is screen only:
+   paper takes the stacked reference, as Services and Portfolio print in
+   their single-column forms. */
+@media screen {
+  @container rs-group (min-width: 40rem) {
+    .rs-ref {
+      max-width: calc(var(--rs-hang) + var(--max-width-text));
+    }
+
+    /* The head is a grid of two tracks, the margin and the measure. Its
+       items align on their first baselines, so each margin item stands on
+       the first line of the part it belongs to, however many lines the
+       title or the authors take. The citation line gives its parts to the
+       grid (display: contents), and the grid places them in rows, as
+       Portfolio's places its sidehead: the reading order stays the
+       markup's. Row 1: the title, and the date beside it. Row 2: the
+       authors and venue, and the status beside them. Then the methods and
+       codes, each label beside its field, and the links. */
+    .rs-head {
+      display: grid;
+      grid-template-columns: var(--rs-margin) minmax(0, 1fr);
+      column-gap: var(--sp-5);
+      align-items: baseline;
+    }
+
+    .rs-cite {
+      display: contents;
+    }
+
+    .rs-title {
+      grid-area: 1 / 2;
+    }
+
+    /* The date: the display face, as in a CV, at the title's line-height
+       ratio. Its line box is then no taller below the shared baseline than
+       a one-line title's, so the date never deepens the title's row and
+       the gap to the authors is the same whatever the title's length. */
+    .rs-when {
+      grid-area: 1 / 1;
+      font-family: var(--f-display);
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--c-navy);
+    }
+
+    .rs-pub {
+      grid-area: 2 / 2;
+      margin-top: var(--sp-2);
+    }
+
+    /* The status beside the authors. A longer one wraps within the margin,
+       never into the gutter. */
+    .rs-status {
+      grid-area: 2 / 1;
+      margin-top: var(--sp-2);
+    }
+
+    /* Undated work hangs its status in the date's place, as a reference
+       list puts "in preparation" in the year's. Its line box is set no
+       taller than a project title's, for the reason the date's is. */
+    .rs-cite > .rs-status:first-child {
+      grid-row: 1;
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    /* The date, the wrapper and the status now stand in cells of their
+       own, so no separator ends a cell; the one between the authors and
+       the venue stays */
+    .rs-cite > :not(.rs-pub):not(:last-child)::after,
+    .rs-pub:not(:last-child) > :last-child::after {
+      content: none;
+    }
+
+    /* The labels stand in the margin, each level with its field: each row
+       takes the head's two tracks */
+    .rs-facts {
+      grid-column: 1 / -1;
+    }
+
+    .rs-facts > div {
+      display: grid;
+      grid-template-columns: var(--rs-margin) minmax(0, 1fr);
+      column-gap: var(--sp-5);
+      align-items: baseline;
+    }
+
+    .rs-facts dt {
+      margin-right: 0;
+    }
+
+    .rs-links {
+      grid-column: 2;
+    }
+
+    /* The annotation sets at the measure, under the head's second track */
+    .rs-abstract,
+    .rs-desc {
+      margin-left: var(--rs-hang);
+    }
+  }
+}
+
+/* Each method moves to a new line whole wherever the column holds the
+   longest ("Staggered difference-in-differences", about 16.6rem), and
+   wraps within itself only where a line cannot hold it (under a
+   text-spacing override, for one), so it is never cut off */
+@container rs-group (min-width: 17.5rem) {
+  .rs-methods li {
+    display: inline-block;
+  }
+}
+
+/* The close's question and link stand on the references' axis */
+@media screen {
+  @container rs-close (min-width: 40rem) {
+    .rs-close .next-step {
+      padding-left: var(--rs-hang);
+    }
+  }
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
@@ -3006,7 +3311,6 @@ html:has(.portfolio) {
   .btn,
   .btn-primary,
   .text-link::after,
-  .paper-card,
   .post-card,
   .course-card,
   .svc-form input,
@@ -3070,24 +3374,6 @@ html:has(.portfolio) {
 
   .site-footer {
     break-inside: avoid;
-  }
-
-  /* Papers print as plain blocks. Where a grid entry crosses a page break,
-     Chrome closes the gap above its JEL line and Safari cuts a line of text
-     in half. */
-  .paper-list,
-  .paper-list > * {
-    display: block;
-  }
-
-  .paper-list > * {
-    position: relative;
-    padding-left: 4.25rem; /* the numeral column plus its gap */
-  }
-
-  .paper-list > *::before {
-    position: absolute;
-    left: 0;
   }
 
   /* Services prints in its single-column form (its layout queries are
@@ -3215,6 +3501,172 @@ html:has(.portfolio) {
 
   .svc-process > h2.kicker {
     --svc-keep: 17rem;
+  }
+
+  /* Research prints in its stacked form (the hanging indent is screen
+     only): each reference's title, its citation line (the date leading
+     it, the status closing it), a paper's methods and codes and its
+     links, then the annotation, in reading order. It is tightened as
+     Portfolio's is. A paper's head (title, citation, methods and codes,
+     links) is never cut in two and never left without the first lines of
+     its abstract, and the papers flow on from one to the next; a
+     publication or a project prints whole. */
+  .research .masthead {
+    padding-block: var(--sp-4); /* with no fill to frame, only white space */
+    margin-bottom: var(--sp-4);
+  }
+
+  .rs-group,
+  .masthead + .rs-group {
+    margin-top: var(--sp-5);
+  }
+
+  /* Each reference's hairline is drawn by its head here, not by its list
+     item, so that it moves on with the head and is never left at a page
+     foot */
+  .rs-list > li {
+    border-top: 0;
+  }
+
+  /* The head spans the column, so that its hairline does, as on Portfolio
+     and Services; the annotation keeps the text measure */
+  .rs-ref {
+    max-width: none;
+    padding-block: 0 var(--sp-3);
+  }
+
+  .rs-desc {
+    max-width: var(--max-width-text);
+  }
+
+  .rs-head {
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-rule);
+    break-inside: avoid;
+  }
+
+  .rs-ref:not(:has(.rs-abstract)) {
+    break-inside: avoid;
+  }
+
+  /* Work in progress keeps its lighter density on paper, set as a compact
+     list: closer than a paper over each hairline and between the lines of
+     an item, so that the projects, the close and the footer share the last
+     page on Letter in either engine (Safari prints the page about 7%
+     larger than Chrome) */
+  :where(.rs-list--wip) .rs-ref {
+    padding-bottom: var(--sp-2);
+  }
+
+  :where(.rs-list--wip) .rs-head {
+    padding-top: calc(var(--sp-2) + var(--sp-1));
+  }
+
+  :where(.rs-list--wip) :is(.rs-cite, .rs-desc) {
+    margin-top: var(--sp-1);
+  }
+
+  /* The links run as a line of text rather than a flex row */
+  .rs-links {
+    display: block;
+    margin-top: var(--sp-2);
+  }
+
+  .rs-links li {
+    display: inline;
+  }
+
+  .rs-links li + li {
+    margin-left: var(--sp-4);
+  }
+
+  /* Two lines, not three: at three (the head's reach then covering three
+     lines), Safari on A4 with 1in margins moves the second paper's head
+     on and leaves half a page empty, and the rest prints the same */
+  .rs-abstract {
+    margin-top: var(--sp-3);
+    orphans: 2;
+    widows: 2; /* Safari applies them only when they are set */
+  }
+
+  /* Chrome keeps a head with its abstract by break-after; Safari ignores
+     that, so the head's box also reaches over the gap and the abstract's
+     first two lines (as the kickers do on Services and Portfolio), and
+     cannot be split: near a page foot, the head moves on with them. The
+     negative margin gives the space back. */
+  .rs-head:has(+ .rs-abstract) {
+    --rs-reach: 5.25rem;
+    padding-bottom: var(--rs-reach);
+    margin-bottom: calc(-1 * var(--rs-reach));
+    break-after: avoid;
+  }
+
+  /* No kicker at a page foot: Chrome keeps it with what follows, and for
+     Safari its box reaches over the part of its group's first reference
+     that cannot break (the negative margin gives the space back): for the
+     publications, the note under the kicker and the first publication
+     whole (18.1rem); for the papers, the first paper's head with its own
+     reach (23.3rem today; it is set at 30rem to hold a new first paper
+     with a three-line title and a long kind, which needs 29.8rem); for
+     work in progress, the first project whole (11rem).
+     Each is that part's tallest print on Letter or A4 with 0.4in or 1in
+     margins, which is Safari's: it prints the page about 7% larger than
+     Chrome and keeps the screen's gutters, so its column is narrower. On
+     a wider column the part is shorter, so there a kicker can leave the
+     foot of a page it could share; more reach makes that likelier. The
+     values follow the copy: if a longer reference comes first, raise
+     them. */
+  .rs-group > h2.kicker {
+    --rs-keep: 11.5rem;
+    break-after: avoid;
+    break-inside: avoid;
+    padding-bottom: calc(var(--sp-3) + var(--rs-keep));
+    margin-bottom: calc(-1 * var(--rs-keep));
+  }
+
+  /* The publications' kicker stands its screen gap over the note */
+  .rs-group > h2.kicker:has(+ .rs-note) {
+    --rs-keep: 18.5rem;
+    padding-bottom: calc(var(--sp-2) + var(--rs-keep));
+    margin-bottom: calc(-1 * var(--rs-keep));
+  }
+
+  .rs-group:has(.rs-abstract) > h2.kicker {
+    --rs-keep: 30rem;
+  }
+
+  .rs-note {
+    break-inside: avoid;
+  }
+
+  /* On paper the close is the next-step line it stands in for, as on
+     Portfolio: the question and the link on one line, under the band's
+     rule, which keeps to the column. The footer cannot be split, so near
+     a page foot it would move on alone: the close's box reaches over it
+     (the main column's foot and the footer), so that the two move on
+     together. The value follows the shared footer's print with 0.4in
+     margins, its tallest there in either engine (22.5rem, Safari's), so a
+     change to the footer means measuring it again. With 1in margins Safari
+     wraps the footer's links (24.9rem), but a reach that long would push
+     Letter in Safari to a seventh page; there the footer can still move on
+     alone if the close falls within about 2rem of a page foot. The band's
+     fill is dropped: the reach runs past Chrome's footer, so with
+     background graphics on it would print a strip below the footer. */
+  .rs-close {
+    --rs-foot: 22.75rem;
+    margin: var(--sp-3) 0 calc(-1 * var(--rs-foot));
+    padding: var(--sp-3) 0 calc(var(--sp-4) + var(--rs-foot));
+    background: none;
+    break-inside: avoid;
+  }
+
+  .rs-close-q {
+    display: inline;
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: var(--fs-body);
+    line-height: inherit;
+    color: var(--c-ink);
   }
 
   /* Portfolio prints in its stacked form (the ledger's query is screen

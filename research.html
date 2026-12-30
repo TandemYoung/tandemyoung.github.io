@@ -6,161 +6,319 @@ description: "Working papers and policy reports by Tandem J. Young in spatial an
 
 <section id="research" class="research">
   <div class="masthead">
+    {% include isolines.svg %}
     <div class="masthead-inner">
       <p class="kicker">Publications &amp; working papers</p>
       <h1 class="page-title">Research</h1>
-      <p class="standfirst">How place shapes economic outcomes — spatial analysis, applied econometrics, and causal inference across regional development, public lands, and labor markets.</p>
+      <p class="standfirst">How place shapes economic outcomes&nbsp;— spatial analysis, applied econometrics, and causal inference across regional development, public lands, and <span class="rs-whole">labor markets.</span></p>
     </div>
   </div>
 
-  <h2 class="section-heading">Publications &amp; Policy Reports</h2>
-  <ul class="pub-list">
-    <li>
-      A. F. Kritikos, M. Hefferon, D. Chelluri, M. L. Hughes, and Tandem J. Young (2026).
-      “The Economic Burden of Mental Health and Substance Use Disorders: The United States and the Heartland Region.”
-      <span class="pub-venue">NORC at the University of Chicago.</span>
-      <span class="status status--published">Published</span>
-      <span class="pub-links"><a href="{{ 'mh-sud-burden-report.html' | relative_url }}">Summary</a> · <a href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a></span>
-    </li>
-    <li>
-      R. DeVol, R. Ramirez-Perez, D. Shideler, and Tandem J. Young (2025).
-      “Economic Contributions of Medical Residencies to Arkansas.”
-      <span class="pub-venue">Heartland Forward.</span>
-      <span class="status status--published">Published</span>
-      <span class="pub-links"><a href="{{ 'medical-residencies-report.html' | relative_url }}">Summary</a> · <a href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a></span>
-    </li>
-  </ul>
-  <p class="pub-note">Both reports are featured with full detail on my <a href="{{ 'portfolio.html' | relative_url }}">Portfolio</a>.</p>
+  <!-- The record, set as an annotated bibliography: three reference lists,
+       each under its kicker, one reference a list item, a hairline between
+       them. Every reference takes one citation style: its title; a citation
+       line (date, authors, venue or kind, status); a paper's methods and JEL
+       codes; its links. The annotation follows, where there is one: a
+       paper's abstract, whole, at the text measure, or a project's
+       description. Where the column is wide enough, the reference takes a
+       hanging indent, as in a CV: the date hangs in a narrow margin level
+       with the title, the status level with the authors, and the methods
+       and JEL labels level with their fields (undated work hangs its status
+       level with the title). Narrower, the date and the status run in the
+       citation line, and each label leads its field. Each list keeps the
+       order given here. A template for a new working paper sits at the top
+       of that list. -->
+  <div class="rs-group">
+    <h2 class="kicker">Publications &amp; policy reports</h2>
+    <p class="rs-note">Both reports are featured with full detail on my <a href="{{ 'portfolio.html' | relative_url }}">Portfolio</a>.</p>
+    <!-- To add a publication, copy one list item below and edit it. Give
+         it a slug that no other entry uses, in place of the copied one
+         (burden, in the first) in all four places: the article's
+         aria-labelledby, the title's id and both links' aria-describedby. -->
+    <ol class="rs-list" role="list">
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-burden">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-burden">The Economic Burden of Mental Health and Substance Use Disorders: The United States and the Heartland Region</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2026">2026</time> <span class="rs-pub"><span class="rs-by">A.&nbsp;F.&nbsp;Kritikos, M.&nbsp;Hefferon, D.&nbsp;Chelluri, M.&nbsp;L.&nbsp;Hughes, and Tandem&nbsp;J.&nbsp;Young</span> <span class="rs-venue">NORC at the University of Chicago</span></span> <span class="rs-status">Published</span></p>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'mh-sud-burden-report.html' | relative_url }}" aria-describedby="rs-burden">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+              <li><a class="edit" href="{{ '/assets/reports/MH_SUD_Heartland_508.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-burden">Download the report (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
 
-  <h2 class="section-heading">Working Papers</h2>
-  <div class="paper-list entry-list--numbered">
-    <article class="paper-card">
-      <h3>Booked, Built, Mobilized: The Three Geographies of U.S. Defense Industrial Production</h3>
-      <p class="paper-authors">Tandem J. Young</p>
-      <p class="paper-venue">June 2026 · Dissertation chapter</p>
-      <p class="meta"><span class="status status--working-paper">Working draft</span> <span class="tag">Input-output network</span> <span class="tag">Community detection</span> <span class="tag">Cascade simulation</span></p>
-      <p class="paper-abstract">
-        Reframes defense industrial-base assessment around a distinction the field routinely collapses: a weapons
-        platform has three geographies — where its contracts are booked, where it is physically produced, and where
-        latent capacity could be mobilized. Conventional metrics weight counties by prime-contract share, routing a
-        program’s entire recorded value through its final-assembly site: Tarrant County, TX — home to Lockheed’s F-35
-        plant — records the largest single share of national defense obligations but under one percent of national
-        defense employment. Re-weighting exposure by production reverses the verdict. Mapped onto an input-output
-        county network, the F-35 cluster spans 56 counties across 25 states and behaves as roughly sixteen effective
-        counties; across 100 community-detection seeds no single county’s removal fragments the parts network (median
-        cohesion ≈ 85%), and about 95% of its import content has a domestic substitute. Of the ten largest defense
-        clusters, six are genuinely single-anchor fragile — the production-dispersed F-35 cluster a notable exception.
-        Four public-data instruments — a Leontief closed-loop vulnerability index, co-location spatial weights, a
-        cascade simulation, and a Hidalgo–Hausmann surge-capacity index — operationalize the framework. The analysis
-        is descriptive economic geography, not a causal-effects study.
-      </p>
-      <p class="paper-venue"><strong>JEL Codes:</strong> H56, R12, L64, F52</p>
-      <div class="paper-links">
-        <a class="btn" href="{{ 'assets/working-papers/young_defense_industrial_geography_2026.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
-      </div>
-    </article>
-
-    <article class="paper-card">
-      <h3>Wildlife Management Areas, Deer Quality, and Rural Land Values: A Spatial Hedonic Analysis of Arkansas</h3>
-      <p class="paper-authors">Tandem J. Young</p>
-      <p class="paper-venue">May 2026 · Dissertation chapter</p>
-      <p class="meta"><span class="status status--working-paper">Working draft</span> <span class="tag">Spatial hedonic analysis</span> <span class="tag">Coarsened exact matching</span> <span class="tag">Staggered difference-in-differences</span></p>
-      <p class="paper-abstract">
-        Builds and validates the data and inference infrastructure for a spatial hedonic study of how
-        public-hunting-land proximity, deer-harvest quality, and Chronic Wasting Disease capitalize into rural
-        Arkansas land values; the contribution is methodological — the pipeline is validated, not the amenity
-        hypothesis, which awaits market transaction data. Lacking publicly released parcel-level sales, it is built
-        on 308,226 tax-assessed vacant-agricultural parcels across 73 counties and 20 deer-management zones, matched
-        to fourteen spatial data sources. The “WMA within ¼ mile” coefficient is −0.082 (95% CI [−0.130, −0.034]),
-        stable across ten identification-robustness checks (leave-one-out county median −0.082; 30% smaller, to
-        −0.057, under coarsened exact matching), and a placebo test relocating 191 pseudo-WMAs places it in the left tail
-        (one-sided p = 0.01). The negative gradient — opposite the positive-amenity prediction for sale prices —
-        reflects WMA placement on marginal terrain and is a diagnostic property of use-value assessment, not evidence
-        that WMAs depress market land values. The model also introduces an age-normalized Boone &amp; Crockett
-        deer-quality index from administrative harvest records, with a staggered difference-in-differences design
-        around Arkansas’s phased CWD-zone expansion (2016, 2018, 2021) as the leading follow-on.
-      </p>
-      <p class="paper-venue"><strong>JEL Codes:</strong> C21, Q24, Q26, Q51, R14</p>
-      <div class="paper-links">
-        <a class="btn" href="{{ 'assets/working-papers/young-wma_hedonic_arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
-      </div>
-    </article>
-
-    <article class="paper-card">
-      <h3>Fueling Access: Gasoline Prices, Remoteness, and the Travel-Cost Elasticity of National-Park Demand</h3>
-      <p class="paper-authors">Tandem J. Young</p>
-      <p class="paper-venue">June 2026</p>
-      <p class="meta"><span class="status status--working-paper">Working paper</span> <span class="tag">Travel-cost elasticity</span> <span class="tag">Monthly panel</span> <span class="tag">Placebo test</span></p>
-      <p class="paper-abstract">
-        Measures how sensitive demand for public-land recreation is to the cost of getting there. In a monthly panel
-        of 371 contiguous-state national-park units spanning 1993–2025, regional gasoline prices are interacted with
-        each park’s remoteness from population. Because gasoline prices are procyclical, the level of the travel-cost
-        elasticity is not identified — but its remoteness gradient is, recovered from cross-region price variation
-        under a parallel-cyclical-response assumption that a non-fuel placebo supports. A one-standard-deviation
-        increase in remoteness makes a park’s gas-price elasticity roughly 0.07 log points more negative
-        (p ≈ 0.04 excluding the pandemic; p = 0.003 before it) — a point estimate stable across remoteness measures,
-        price geographies, and sub-periods, and one that reappears in pre-2010 data predating the 2014 and 2022 price
-        cycles. The adjustment is extensive (fewer trips, unchanged visit duration), concentrated at lower-volume
-        parks, with no detectable diversion to nearer parks. Applied to the fuel-price changes implied by carbon
-        pricing, the gradient implies a spatially regressive incidence: under the EPA social cost of carbon, parks at
-        the 90th percentile of remoteness lose roughly seven percentage points more access than those at the 10th — a
-        recreation-access co-cost concentrated in the rural West and rarely counted.
-      </p>
-      <p class="paper-venue"><strong>JEL Codes:</strong> Q26, Q51, Q54, R41, L83</p>
-      <div class="paper-links">
-        <a class="btn" href="{{ 'assets/working-papers/young-travel-cost-national-parks.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
-      </div>
-    </article>
-
-    <article class="paper-card">
-      <h3>Rising to Competition: Peer Effects and a Tripartite Decomposition in Horse Racing</h3>
-      <p class="paper-authors">Tandem J. Young</p>
-      <p class="paper-venue">June 2026</p>
-      <p class="meta"><span class="status status--working-paper">Working paper</span> <span class="tag">Pooled OLS</span> <span class="tag">Fixed effects</span> <span class="tag">Instrumental variables</span></p>
-      <p class="paper-abstract">
-        Estimates whether the quality of one’s competitors causally raises or depresses individual performance — and
-        whether the agents who jointly produce it respond alike — using the complete 2023 universe of North American
-        thoroughbred racing (36,501 races; 261,496 entries), where post-entry scratches and claiming-price constraints
-        supply plausibly exogenous variation in field composition. The aggregate peer effect is positive and robust in
-        sign across designs — pooled OLS (0.148), horse fixed effects (0.193), triple fixed effects (0.184), scratch
-        and network instruments, and a claiming subsample — with a preferred within-horse magnitude of about 0.19,
-        roughly 1.4 lengths per standard-deviation shift in field quality, so horses “rise to competition,” reversing
-        the discouragement effect documented among professional golfers. The paper’s other main contribution is a
-        tripartite decomposition of this aggregate into the three agents who jointly produce performance: horses respond
-        positively (about +0.23) while jockeys and trainers respond negatively (about −0.10 and −0.07 jointly), so the
-        aggregate understates the horse’s own response. The sign pattern survives dynamic-panel and errors-in-variables
-        corrections, though the horse channel is suggestive rather than pinned. A pre-specified placebo does not pass;
-        the resulting 0.10–0.48 range is a robustness envelope across designs, not a single identified interval.
-      </p>
-      <p class="paper-venue"><strong>JEL Codes:</strong> D82, J24, L83, Z20</p>
-      <div class="paper-links">
-        <a class="btn" href="{{ 'assets/working-papers/young-peer-effects-horse-racing.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
-      </div>
-    </article>
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-residencies">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-residencies">Economic Contributions of Medical Residencies to Arkansas</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2025">2025</time> <span class="rs-pub"><span class="rs-by">R.&nbsp;DeVol, <span class="rs-whole">R.&nbsp;Ramirez-Perez,</span> D.&nbsp;Shideler, and Tandem&nbsp;J.&nbsp;Young</span> <span class="rs-venue">Heartland Forward</span></span> <span class="rs-status">Published</span></p>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'medical-residencies-report.html' | relative_url }}" aria-describedby="rs-residencies">Read the summary<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+              <li><a class="edit" href="{{ '/assets/reports/economic-contributions-medical-residencies-arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-residencies">Download the report (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+    </ol>
   </div>
 
-  <h2 class="section-heading">Work in Progress</h2>
-  <ul class="wip-list">
-    <li>
-      <strong>The Impact of Animal-Crossing Structures on Roadkill and Road Safety</strong>
-      <span class="status">In progress</span>
-      <span class="wip-meta">— with H. Jung, D. Park, and Z. Tipton. A staggered difference-in-differences design on geocoded crash data estimating the causal effect of 28 Colorado wildlife-crossing structures.</span>
-    </li>
-    <li>
-      <strong>AI Exposure and U.S. Labor Markets</strong>
-      <span class="status">In progress</span>
-      <span class="wip-meta">— with C. Crews. Event-study designs using LLM release timing to study AI exposure and local labor-market outcomes.</span>
-    </li>
-    <li>
-      <strong>Spatially-Smoothed Small-Area Estimates of Depression: Evidence from Online PHQ-9 Screens</strong>
-      <span class="status">In progress</span>
-      <span class="wip-meta">— with D. Shideler.</span>
-    </li>
-    <li>
-      <strong>Determinants of Remote Work Relocation</strong>
-      <span class="status">In progress</span>
-    </li>
-  </ul>
+  <div class="rs-group">
+    <h2 class="kicker">Working papers</h2>
+    <ol class="rs-list" role="list">
 
-  <p class="next-step">Working on a question these methods could answer? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+      <!-- TEMPLATE for a new working paper: the comment below holds one
+           whole list item. Papers run in the order you rank them, so a new
+           paper goes above the first paper it outranks. Either uncomment the
+           template in place (delete the two lines that open and close its
+           comment), or copy the list item to where the paper belongs, which
+           keeps the template for next time. Then fill in every bracket.
+           - [slug]: a short name that no other entry uses, like defense or
+             parks below. Replace it in all three places: the article's
+             aria-labelledby, the title's id and the link's aria-describedby.
+           - The date goes in twice: as [YYYY-MM] in datetime="" (2026-06)
+             and as the text, [Month Year] (June 2026).
+           - [Kind], such as Dissertation chapter, is optional: with none,
+             delete its span. The separators between the parts of the
+             citation line are drawn by the stylesheet, never typed.
+           - [Status]: Working draft or Working paper.
+           - Methods: one list item each; three, as on the other papers.
+             Each but the last ends with its semicolon, inside the hidden
+             span the template shows.
+           - The abstract goes in whole, as the paper has it.
+           - Print: in the Print section of styles.css, the papers' kicker
+             has a reach that keeps it on the page with the first paper's
+             head. It allows for a head as long as a three-line title with a
+             long kind; raise it if a longer head comes first. -->
+      <!--
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-[slug]">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-[slug]">[Title]</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="[YYYY-MM]">[Month Year]</time> <span class="rs-pub"><span class="rs-by">Tandem&nbsp;J.&nbsp;Young</span> <span class="rs-venue">[Kind]</span></span> <span class="rs-status">[Status]</span></p>
+            <dl class="rs-facts">
+              <div>
+                <dt>Methods</dt>
+                <dd><ul class="rs-methods" role="list"><li>[Method]<span aria-hidden="true">;</span></li> <li>[Method]<span aria-hidden="true">;</span></li> <li>[Method]</li></ul></dd>
+              </div>
+              <div>
+                <dt>JEL</dt>
+                <dd>[Code, Code, Code]</dd>
+              </div>
+            </dl>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'assets/working-papers/[file].pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-[slug]">Download the paper (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+          <p class="rs-abstract">[Abstract]</p>
+        </article>
+      </li>
+      -->
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-defense">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-defense">Booked, Built, Mobilized: The Three Geographies of U.S. Defense Industrial Production</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2026-06">June 2026</time> <span class="rs-pub"><span class="rs-by">Tandem&nbsp;J.&nbsp;Young</span> <span class="rs-venue">Dissertation chapter</span></span> <span class="rs-status">Working draft</span></p>
+            <dl class="rs-facts">
+              <div>
+                <dt>Methods</dt>
+                <dd><ul class="rs-methods" role="list"><li>Input-output network<span aria-hidden="true">;</span></li> <li>Community detection<span aria-hidden="true">;</span></li> <li>Cascade simulation</li></ul></dd>
+              </div>
+              <div>
+                <dt>JEL</dt>
+                <dd>H56, R12, L64, F52</dd>
+              </div>
+            </dl>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'assets/working-papers/young_defense_industrial_geography_2026.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-defense">Download the paper (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+          <p class="rs-abstract">
+            Reframes defense industrial-base assessment around a distinction the field routinely collapses: a weapons
+            platform has three geographies&nbsp;— where its contracts are booked, where it is physically produced, and where
+            latent capacity could be mobilized. Conventional metrics weight counties by prime-contract share, routing a
+            program’s entire recorded value through its final-assembly site: Tarrant County, TX&nbsp;— home to Lockheed’s <span class="rs-nb">F-35</span>
+            plant&nbsp;— records the largest single share of national defense obligations but under one percent of national
+            defense employment. Re-weighting exposure by production reverses the verdict. Mapped onto an input-output
+            county network, the <span class="rs-nb">F-35</span> cluster spans 56&nbsp;counties across 25&nbsp;states and behaves as roughly sixteen effective
+            counties; across 100&nbsp;community-detection seeds no single county’s removal fragments the parts network (median
+            cohesion&nbsp;≈&nbsp;85%), and about 95% of its import content has a domestic substitute. Of the ten largest defense
+            clusters, six are genuinely single-anchor fragile&nbsp;— the production-dispersed <span class="rs-nb">F-35</span> cluster a notable exception.
+            Four public-data instruments&nbsp;— a Leontief closed-loop vulnerability index, co-location spatial weights, a
+            cascade simulation, and a Hidalgo–Hausmann surge-capacity index&nbsp;— operationalize the framework. The analysis
+            is descriptive economic geography, not a causal-effects study.
+          </p>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-wma">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-wma">Wildlife Management Areas, Deer Quality, and Rural Land Values: A Spatial Hedonic Analysis of Arkansas</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2026-05">May 2026</time> <span class="rs-pub"><span class="rs-by">Tandem&nbsp;J.&nbsp;Young</span> <span class="rs-venue">Dissertation chapter</span></span> <span class="rs-status">Working draft</span></p>
+            <dl class="rs-facts">
+              <div>
+                <dt>Methods</dt>
+                <dd><ul class="rs-methods" role="list"><li>Spatial hedonic analysis<span aria-hidden="true">;</span></li> <li>Coarsened exact matching<span aria-hidden="true">;</span></li> <li>Staggered difference-in-differences</li></ul></dd>
+              </div>
+              <div>
+                <dt>JEL</dt>
+                <dd>C21, Q24, Q26, Q51, R14</dd>
+              </div>
+            </dl>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'assets/working-papers/young-wma_hedonic_arkansas.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-wma">Download the paper (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+          <p class="rs-abstract">
+            Builds and validates the data and inference infrastructure for a spatial hedonic study of how
+            public-hunting-land proximity, deer-harvest quality, and Chronic Wasting Disease capitalize into rural
+            Arkansas land values; the contribution is methodological&nbsp;— the pipeline is validated, not the amenity
+            hypothesis, which awaits market transaction data. Lacking publicly released parcel-level sales, it is built
+            on 308,226&nbsp;tax-assessed vacant-agricultural parcels across 73&nbsp;counties and 20&nbsp;deer-management zones, matched
+            to fourteen spatial data sources. The “WMA within ¼&nbsp;mile” coefficient is −0.082 (95%&nbsp;CI [−0.130, −0.034]),
+            stable across ten identification-robustness checks (leave-one-out county median −0.082; 30% smaller, to
+            −0.057, under coarsened exact matching), and a placebo test relocating 191&nbsp;pseudo-WMAs places it in the left tail
+            (one-sided <span class="rs-nb">p = 0.01</span>). The negative gradient&nbsp;— opposite the positive-amenity prediction for sale prices&nbsp;—
+            reflects WMA placement on marginal terrain and is a diagnostic property of use-value assessment, not evidence
+            that WMAs depress market land values. The model also introduces an age-normalized Boone &amp; Crockett
+            deer-quality index from administrative harvest records, with a staggered difference-in-differences design
+            around Arkansas’s phased CWD-zone expansion (2016, 2018, 2021) as the leading&nbsp;follow-on.
+          </p>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-parks">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-parks">Fueling Access: Gasoline Prices, Remoteness, and the Travel-Cost Elasticity of National-Park Demand</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2026-06">June 2026</time> <span class="rs-pub"><span class="rs-by">Tandem&nbsp;J.&nbsp;Young</span></span> <span class="rs-status">Working paper</span></p>
+            <dl class="rs-facts">
+              <div>
+                <dt>Methods</dt>
+                <dd><ul class="rs-methods" role="list"><li>Travel-cost elasticity<span aria-hidden="true">;</span></li> <li>Monthly panel<span aria-hidden="true">;</span></li> <li>Placebo test</li></ul></dd>
+              </div>
+              <div>
+                <dt>JEL</dt>
+                <dd>Q26, Q51, Q54, R41, L83</dd>
+              </div>
+            </dl>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'assets/working-papers/young-travel-cost-national-parks.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-parks">Download the paper (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+          <p class="rs-abstract">
+            Measures how sensitive demand for public-land recreation is to the cost of getting there. In a monthly panel
+            of 371&nbsp;contiguous-state national-park units spanning <span class="rs-nb">1993–2025</span>, regional gasoline prices are interacted with
+            each park’s remoteness from population. Because gasoline prices are procyclical, the level of the travel-cost
+            elasticity is not identified&nbsp;— but its remoteness gradient is, recovered from cross-region price variation
+            under a parallel-cyclical-response assumption that a non-fuel placebo supports. A one-standard-deviation
+            increase in remoteness makes a park’s gas-price elasticity roughly 0.07&nbsp;log&nbsp;points more negative
+            (<span class="rs-nb">p ≈ 0.04</span> excluding the pandemic; <span class="rs-nb">p = 0.003</span> before it)&nbsp;— a point estimate stable across remoteness measures,
+            price geographies, and sub-periods, and one that reappears in <span class="rs-nb">pre-2010</span> data predating the 2014 and 2022 price
+            cycles. The adjustment is extensive (fewer trips, unchanged visit duration), concentrated at lower-volume
+            parks, with no detectable diversion to nearer parks. Applied to the fuel-price changes implied by carbon
+            pricing, the gradient implies a spatially regressive incidence: under the EPA social cost of carbon, parks at
+            the 90th percentile of remoteness lose roughly seven percentage points more access than those at the 10th&nbsp;— a
+            recreation-access co-cost concentrated in the rural West and rarely counted.
+          </p>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-racing">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-racing">Rising to Competition: Peer Effects and a Tripartite Decomposition in Horse Racing</h3>
+            <p class="rs-cite"><time class="rs-when tnum" datetime="2026-06">June 2026</time> <span class="rs-pub"><span class="rs-by">Tandem&nbsp;J.&nbsp;Young</span></span> <span class="rs-status">Working paper</span></p>
+            <dl class="rs-facts">
+              <div>
+                <dt>Methods</dt>
+                <dd><ul class="rs-methods" role="list"><li>Pooled OLS<span aria-hidden="true">;</span></li> <li>Fixed effects<span aria-hidden="true">;</span></li> <li>Instrumental variables</li></ul></dd>
+              </div>
+              <div>
+                <dt>JEL</dt>
+                <dd>D82, J24, L83, Z20</dd>
+              </div>
+            </dl>
+            <ul class="rs-links" role="list">
+              <li><a class="edit" href="{{ 'assets/working-papers/young-peer-effects-horse-racing.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="rs-racing">Download the paper (PDF)<span aria-hidden="true">&nbsp;&rarr;</span></a></li>
+            </ul>
+          </div>
+          <p class="rs-abstract">
+            Estimates whether the quality of one’s competitors causally raises or depresses individual performance&nbsp;— and
+            whether the agents who jointly produce it respond alike&nbsp;— using the complete 2023 universe of North American
+            thoroughbred racing (36,501&nbsp;races; 261,496&nbsp;entries), where post-entry scratches and claiming-price constraints
+            supply plausibly exogenous variation in field composition. The aggregate peer effect is positive and robust in
+            sign across designs&nbsp;— pooled OLS (0.148), horse fixed effects (0.193), triple fixed effects (0.184), scratch
+            and network instruments, and a claiming subsample&nbsp;— with a preferred within-horse magnitude of about 0.19,
+            roughly 1.4&nbsp;lengths per standard-deviation shift in field quality, so horses “rise to competition,” reversing
+            the discouragement effect documented among professional golfers. The paper’s other main contribution is a
+            tripartite decomposition of this aggregate into the three agents who jointly produce performance: horses respond
+            positively (about +0.23) while jockeys and trainers respond negatively (about −0.10 and −0.07 jointly), so the
+            aggregate understates the horse’s own response. The sign pattern survives dynamic-panel and errors-in-variables
+            corrections, though the horse channel is suggestive rather than pinned. A pre-specified placebo does not pass;
+            the resulting <span class="rs-nb">0.10–0.48</span>&nbsp;range is a robustness envelope across designs, not a single identified interval.
+          </p>
+        </article>
+      </li>
+
+    </ol>
+  </div>
+
+  <div class="rs-group">
+    <h2 class="kicker">Work in progress</h2>
+    <!-- To add a project in progress, copy one list item below and edit it.
+         Give it a slug that no other entry uses, in place of the copied one
+         (crossings, in the first) in both places: the article's
+         aria-labelledby and the title's id. -->
+    <ol class="rs-list rs-list--wip" role="list">
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-crossings">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-crossings">The Impact of Animal-Crossing Structures on Roadkill and Road Safety</h3>
+            <p class="rs-cite"><span class="rs-status">In progress</span> <span class="rs-pub"><span class="rs-by">With H.&nbsp;Jung, D.&nbsp;Park, and Z.&nbsp;Tipton</span></span></p>
+          </div>
+          <p class="rs-desc">A staggered difference-in-differences design on geocoded crash data estimating the causal effect of 28&nbsp;Colorado wildlife-crossing structures.</p>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-ai">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-ai">AI Exposure and U.S. Labor Markets</h3>
+            <p class="rs-cite"><span class="rs-status">In progress</span> <span class="rs-pub"><span class="rs-by">With C.&nbsp;Crews</span></span></p>
+          </div>
+          <p class="rs-desc">Event-study designs using LLM release timing to study AI exposure and local labor-market outcomes.</p>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-depression">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-depression">Spatially-Smoothed Small-Area Estimates of Depression: Evidence from Online PHQ-9 Screens</h3>
+            <p class="rs-cite"><span class="rs-status">In progress</span> <span class="rs-pub"><span class="rs-by">With D.&nbsp;Shideler</span></span></p>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="rs-ref" aria-labelledby="rs-relocation">
+          <div class="rs-head">
+            <h3 class="rs-title" id="rs-relocation">Determinants of Remote Work Relocation</h3>
+            <p class="rs-cite"><span class="rs-status">In progress</span></p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+
+  <!-- The close: the page's one alt band, running into the footer, holding
+       the next step. It carries no button: this page is the scholar's
+       record, so the hand-off stays a quiet link. On paper it prints as the
+       one-line next step. -->
+  <div class="rs-close band--alt">
+    <p class="next-step"><span class="rs-close-q">Working on a question these methods could answer?</span> <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  </div>
 </section>
