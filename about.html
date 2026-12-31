@@ -10,23 +10,31 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
     <div class="masthead-inner">
       <p class="kicker">Applied &amp; spatial economist</p>
       <h1 class="page-title">About</h1>
-      <p class="standfirst">PhD candidate in economics at the University of Arkansas, measuring how place, public lands, federal spending, and infrastructure shape local economies.</p>
+      <p class="standfirst">PhD candidate in economics at the University of Arkansas, measuring how place, public lands, federal spending, and infrastructure shape <span class="ab-whole">local economies.</span></p>
     </div>
   </div>
 
-  <div class="about-grid">
-    <figure class="about-photo-wrap">
+  <!-- The opening, set as an author page: the portrait beside the opening
+       paragraph (above it on a phone), which picks up the standfirst
+       ("exactly that measurement"), then the thesis between hairlines.
+       sizes (the states are under About in styles.css): 20em from a 59.5em
+       window, the narrowest at which the 20rem margin can begin; 60% of
+       the column on a phone, up to 24.11em; otherwise 13em, the widest the
+       portrait is beside or above the paragraph. At default text sizes
+       from 9px to 32px it never understates the portrait's width; at a
+       large text size in a wide window it overstates. -->
+  <div class="ab-opening">
+    <figure class="ab-portrait">
       <picture>
         <source
           type="image/webp"
           srcset="{{ '/images/portrait-320.webp' | relative_url }} 320w, {{ '/images/portrait-640.webp' | relative_url }} 640w"
-          sizes="(max-width: 768px) 15rem, 17rem"
+          sizes="(min-width: 59.5em) 20em, (max-width: 24.11em) calc(56.4vw - 0.6em), 13em"
         >
         <img
-          class="about-photo"
           src="{{ '/images/portrait-640.jpg' | relative_url }}"
           srcset="{{ '/images/portrait-320.jpg' | relative_url }} 320w, {{ '/images/portrait-640.jpg' | relative_url }} 640w"
-          sizes="(max-width: 768px) 15rem, 17rem"
+          sizes="(min-width: 59.5em) 20em, (max-width: 24.11em) calc(56.4vw - 0.6em), 13em"
           alt="Tandem J. Young"
           width="800" height="1000"
           loading="eager"
@@ -35,55 +43,77 @@ description: "About Tandem J. Young, a PhD candidate in economics at the Univers
       </picture>
     </figure>
 
-    <div class="about-content">
-      <p class="about-lede">
-        I came to economics from a finance background. Today I’m a PhD candidate at the University of
-        Arkansas, where my dissertation — <em>Essays in Spatial and Regional Economics</em> — develops
-        the methods behind exactly that measurement. Alongside the academic work, I partner with
-        research organizations and agencies to bring the same rigor to applied policy questions.
-      </p>
+    <p class="ab-lede">
+      I came to economics from a finance background. Today I’m a PhD candidate at the University of
+      Arkansas, where my dissertation&nbsp;— <em>Essays in Spatial and Regional Economics</em>&nbsp;— develops
+      the methods behind exactly that measurement. Alongside the academic work, I&nbsp;partner with
+      research organizations and agencies to bring the same rigor to applied policy&nbsp;questions.
+    </p>
 
-      <p class="pull">I’m drawn to the questions where careful measurement changes the answer.</p>
-
-      <div class="about-cards">
-        <div>
-          <h2 class="kicker">Research interests</h2>
-          <ul class="plain-list">
-            <li>Spatial &amp; regional economics</li>
-            <li>Applied econometrics &amp; causal inference</li>
-            <li>AI exposure &amp; labor markets</li>
-            <li>Health &amp; regional economic development</li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="kicker">Outside of work</h2>
-          <ul class="plain-list">
-            <li>Kayaking and mountain biking</li>
-            <li>String bass (performed at Carnegie Hall)</li>
-            <li>Hunting and the outdoors</li>
-          </ul>
-        </div>
-      </div>
-
-      <aside class="glance">
-        <p class="kicker">At a glance</p>
-        <dl class="facts">
-          <dt>PhD (expected)</dt><dd>May 2027 · University of Arkansas</dd>
-          <dt>Advisor</dt><dd>Hyunseok Jung (Committee Chair)</dd>
-          <dt>Location</dt><dd>Fayetteville, AR</dd>
-          <dt>Email</dt><dd><a href="mailto:tyoung@walton.uark.edu">tyoung@walton.uark.edu</a></dd>
-          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></dd>
-          <dt>GitHub</dt><dd><a href="https://github.com/tandemyoung" target="_blank" rel="noopener noreferrer">tandemyoung</a></dd>
-        </dl>
-      </aside>
-
-      <div class="about-cta">
-        <a class="btn" href="{{ 'services.html' | relative_url }}#contact">Request a consultation</a>
-        <a class="btn" href="{{ 'cv.html' | relative_url }}">View CV</a>
-      </div>
-    </div>
+    <p class="ab-thesis">I’m drawn to the questions where careful measurement changes the answer.</p>
   </div>
 
-  <p class="next-step">Want to talk through a research or policy question? <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  <!-- The colophon: the facts a reader looks up, as credits, then the path
+       to the CV. The address may break after the @ on a narrow screen at a
+       large text size; its aria-label keeps that break point out of the
+       link's name. The two "tandemyoung" links have distinct accessible
+       names, each beginning with its visible text. -->
+  <div class="ab-colophon">
+    <h2 class="kicker">At a glance</h2>
+    <dl class="ab-facts">
+      <div>
+        <dt>PhD (expected)</dt>
+        <dd>May&nbsp;2027<br>University of Arkansas</dd>
+      </div>
+      <div>
+        <dt>Advisor</dt>
+        <dd>Hyunseok&nbsp;Jung (Committee Chair)</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Fayetteville, AR</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:tyoung@walton.uark.edu" aria-label="tyoung@walton.uark.edu">tyoung@<wbr>walton.uark.edu</a></dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/tandemyoung" target="_blank" rel="noopener noreferrer" aria-label="tandemyoung on LinkedIn">tandemyoung</a></dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/tandemyoung" target="_blank" rel="noopener noreferrer" aria-label="tandemyoung on GitHub">tandemyoung</a></dd>
+      </div>
+    </dl>
+    <p class="ab-cv"><a class="edit" href="{{ 'cv.html' | relative_url }}">View the CV<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  </div>
+
+  <div class="ab-group">
+    <h2 class="kicker">Research interests</h2>
+    <ul class="plain-list ab-fields" role="list">
+      <li>Spatial &amp; regional economics</li>
+      <li>Applied econometrics &amp; causal inference</li>
+      <li>AI exposure &amp; labor markets</li>
+      <li>Health &amp; regional economic development</li>
+    </ul>
+  </div>
+
+  <div class="ab-group">
+    <h2 class="kicker">Outside of work</h2>
+    <ul class="plain-list" role="list">
+      <li>Kayaking and mountain biking</li>
+      <li>String bass (performed&nbsp;at Carnegie&nbsp;Hall)</li>
+      <li>Hunting and the outdoors</li>
+    </ul>
+  </div>
+
+  <!-- The close: the page's one alt band, running into the footer. On paper
+       it prints as the next-step line, the question and the link run in.
+       The question ends in a line break, which a block's end does not show,
+       so a copy pasted without styles still sets the link on a line of its
+       own; the print styles hide the break. -->
+  <div class="ab-close band--alt">
+    <p class="next-step"><span class="ab-close-q">Want to talk through a research or policy question?<br></span> <a class="edit" href="{{ 'services.html' | relative_url }}#contact">Start a conversation<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  </div>
 </section>

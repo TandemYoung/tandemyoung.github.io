@@ -545,7 +545,6 @@ section {
 /* Shared section intro paragraph */
 .lede,
 .home-lede,
-.about-lede,
 .teaching-lede,
 .blog-lede {
   max-width: var(--max-width-text);
@@ -841,7 +840,7 @@ form button:hover {
 
 /* ==========================================================================
    Legacy card classes — recomposed as editorial entries.
-   The only boxed surface on the site is the .glance aside.
+   No surface on the site is boxed: borders go between things.
    ========================================================================== */
 .post-card,
 .course-card {
@@ -853,20 +852,8 @@ form button:hover {
 }
 
 /* ==========================================================================
-   Glance card & facts (aside with label/value grid)
+   Facts (label/value list; the report pages' dl.facts.report-facts)
    ========================================================================== */
-.glance {
-  background: var(--c-bg-alt);
-  border: 1px solid var(--c-rule);
-  border-radius: var(--radius-lg);
-  padding: var(--sp-4);
-  max-width: 22rem;
-}
-
-.glance .kicker {
-  color: var(--c-navy);
-}
-
 .facts {
   display: grid;
   gap: 0;
@@ -1281,56 +1268,210 @@ tbody tr:nth-child(even) {
 }
 
 /* ==========================================================================
-   About
+   About: the author page
+   The person first, as on a book's or a magazine's author page: the
+   portrait beside the opening paragraph, which picks up the standfirst;
+   the owner's line of conviction as the page's thesis, in the display face
+   between hairlines; then the facts a reader looks up, set as a colophon of
+   credits, with the path to the CV; then the two lists, each a short
+   kicker-led group. The page closes in its one alt band, which runs into
+   the footer.
+   One axis runs down the page: the portrait's width is its margin. Where
+   the column is wide enough, the portrait stands in the margin beside the
+   opening, the credits' first column takes the margin's width, the lists'
+   kickers hang in it, and everything else keeps to the measure beside it.
+   Narrower in rem but still wide in pixels, as at a large default text
+   size on a desktop, the portrait is inset in the opening paragraph; on a
+   phone it stands above it. The states are container queries on the
+   section, so they follow the column's width in rem; they are in
+   Responsive, under "About".
    ========================================================================== */
 .about {
   max-width: var(--max-width-content);
   margin: 0 auto;
+  padding-bottom: 0; /* the closing band runs into the footer */
+  container: ab / inline-size;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 17rem 1fr;
-  gap: var(--sp-5);
-  align-items: start;
+/* Page-scoped, as on Portfolio and Research: when focus scrolls a control
+   into view, it stops clear of the fixed back-to-top button */
+html:has(.about) {
+  scroll-padding-bottom: calc(3rem + 2 * var(--sp-5));
 }
 
-.about-photo-wrap {
+/* Balanced lines, so the standfirst never ends on one word ("economies.").
+   Chrome balances up to six lines, and a phone sets it in seven or eight,
+   so its last two words are also kept together, as on Research. A word
+   wider than the line breaks rather than overflows. */
+.about .standfirst {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Words that stay on one line where the line can hold them: the
+   standfirst's last two */
+.ab-whole {
+  display: inline-block;
+}
+
+/* 1. The opening. Stacked, the portrait takes 60% of the column, up to
+   13rem, so it never takes over a phone screen; then the paragraph and the
+   thesis. The portrait keeps its 4:5 frame, uncropped, and no rule border:
+   the photograph's own edge holds on white. */
+.ab-opening {
+  margin-top: var(--sp-6); /* collapses with the masthead's 2.5rem: 4rem */
+}
+
+.ab-portrait {
+  width: min(60%, 13rem);
   margin: 0;
-  position: sticky;
-  top: calc(var(--header-h) + var(--sp-3));
 }
 
-.about-photo {
+.ab-portrait img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--c-rule);
 }
 
-.about-content {
-  min-width: 0;
+/* The opening paragraph, at the body size: the standfirst is the page's
+   only deck. Where the measure is widest it steps up once (see
+   Responsive). */
+.ab-lede {
+  margin: var(--sp-5) 0 0;
+  max-width: var(--max-width-text);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--c-ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
-.about-content .page-title {
-  margin-top: 0;
+/* The thesis: the owner's own line, in the display face between hairlines,
+   a fixed gap under the paragraph. No accent rule and no quotation marks:
+   a statement, not a quotation. */
+.ab-thesis {
+  margin: var(--sp-5) 0 0;
+  padding-block: var(--sp-4);
+  border-block: 1px solid var(--c-rule);
+  font-family: var(--f-display);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--c-navy);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
-.about-cards {
+/* 2. The colophon: label-and-value pairs over hairlines, as credits run
+   under a masthead. Every pair takes the same form at any one width: on
+   the narrowest columns the label stands over its value; from 21.75rem
+   each label stands beside its value, a two-column table; from 26rem the
+   label stands over the value again, two pairs a row, and where the page
+   has its margin, three a row, the first column the margin's width (see
+   Responsive). Labels are navy, as in .facts, so they never pass for
+   section kickers. */
+.ab-colophon {
+  margin-top: var(--sp-6);
+}
+
+.ab-facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-3);
-  margin-top: var(--sp-4);
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--sp-5);
+  margin: 0;
 }
 
-.about-cta {
-  margin-top: var(--sp-4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-3);
+.ab-facts > div {
+  padding: var(--sp-2) 0 0.625rem;
+  border-top: 1px solid var(--c-rule);
+}
+
+.ab-facts dt {
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-navy);
+}
+
+.ab-facts dd {
+  margin: var(--sp-1) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: anywhere; /* the address, at a very large text size */
+}
+
+/* The path to the CV closes the credits, in the display face and a size
+   above the values, so the contact details never outshout it */
+.ab-cv {
+  margin: var(--sp-4) 0 0;
+}
+
+.ab-cv .edit {
+  display: inline-block;
+  font-size: 1.25rem;
+}
+
+/* 3. The lists: a kicker over the first hairline. The research interests
+   take the display face, the life outside work the body face. An item
+   that wraps balances its lines, so that it ends on one word only where
+   its words are too long to share a line (research interests on a phone
+   at a 28px text size or more). */
+.ab-group {
+  margin-top: var(--sp-6);
+}
+
+.ab-group + .ab-group {
+  margin-top: var(--sp-5);
+}
+
+.ab-group li {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.ab-fields li {
+  padding-block: 0.55rem;
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--c-navy);
+}
+
+/* 4. The close: the page's one alt band, flush with the footer. Its negative
+   margin cancels the container's bottom padding, as the masthead's cancels
+   the top (re-derived at 768px, in Responsive). The question in the display
+   face, the link under it, and no button. */
+.ab-close {
+  margin-top: var(--space-section);
+  margin-bottom: calc(-1 * var(--sp-3));
+  padding-block: var(--sp-6) calc(var(--sp-6) + var(--sp-3));
+  border-bottom: 0;
+}
+
+.ab-close .next-step {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  max-width: none;
+}
+
+.ab-close-q {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--c-navy);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.ab-close .edit {
+  display: inline-block;
 }
 
 /* ==========================================================================
@@ -2547,8 +2688,8 @@ html:has(.portfolio) {
 
 /* Menu button: the one-row nav needs a ~806px viewport in EB Garamond and
    ~893px in the Georgia fallback shown while fonts load, so it collapses
-   below 900px rather than wrapping to a taller header (anchor offsets and the
-   sticky About photo assume one row). Set in em so it scales when the reader
+   below 900px rather than wrapping to a taller header (anchor offsets
+   assume one row). Set in em so it scales when the reader
    enlarges the browser's default text size; that holds up to about 24px.
    Beyond that, the bar's px max-width (--max-width-container) can still wrap
    the nav on very wide windows. */
@@ -2664,20 +2805,6 @@ html:has(.portfolio) {
   .home-about {
     grid-template-columns: 1fr;
     gap: var(--sp-4);
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-5);
-  }
-
-  .about-photo-wrap {
-    position: static;
-    max-width: 15rem;
-  }
-
-  .about-cards {
-    grid-template-columns: 1fr;
   }
 
   .cv-frame {
@@ -3290,6 +3417,260 @@ html:has(.portfolio) {
   }
 }
 
+/* About (about.html). The band's flush margin follows the container's own
+   768px query. */
+@media (max-width: 768px) {
+  .ab-close {
+    margin-bottom: calc(-1 * var(--sp-2));
+  }
+}
+
+/* A window taller than the page, as on Portfolio: the last list takes the
+   slack, so the closing band still meets the footer rather than stopping
+   short of it. main and the section become flex columns on this page
+   alone. Flex items keep both margins, so the opening's top margin drops
+   to var(--sp-4), which with the masthead's var(--sp-5) keeps the 4rem
+   between them. Screen only: on paper the page stays plain blocks (see
+   Print). */
+@media screen {
+  main:has(> .about) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main:has(> .about) > .about {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* auto side margins would shrink it to fit */
+  }
+
+  main:has(> .about) .ab-opening {
+    margin-top: var(--sp-4);
+  }
+
+  main:has(> .about) .ab-group + .ab-group {
+    flex: 1 0 auto;
+  }
+}
+
+/* A phone at a very large default text size, as on Services, Portfolio
+   and Research. The standfirst steps down a size, so that its longest word
+   ("infrastructure") fits the column whole, and so does the closing
+   question, so that no display word is wider than the line. The thesis
+   steps down to 1.25rem, and on the narrowest columns follows the column's
+   width down to 1rem, so that "careful measurement" keeps to one line and
+   the thesis to four. The question keeps Research's step, 1.5rem, where
+   the column holds it, and on the narrowest columns follows the column's
+   width down to 1.25rem, so that no word stands on a line alone. */
+@media screen and (max-width: 17.5em) {
+  .about .standfirst {
+    font-size: 1.25rem;
+    text-wrap: pretty; /* seven lines and more: past what balance handles */
+  }
+
+  .ab-thesis {
+    font-size: clamp(1rem, 12cqi, 1.25rem);
+  }
+
+  .ab-close-q {
+    font-size: clamp(1.25rem, 15cqi, var(--fs-h3));
+  }
+}
+
+/* Narrower still, the standfirst's last two words ("local economies.")
+   are wider than the line: at a 32px text size, in a window of 338px or
+   less. There they may break (the query, 340px at that size, leaves a
+   little room). */
+@media screen and (max-width: 10.625em) {
+  .about .standfirst .ab-whole {
+    display: inline;
+  }
+}
+
+/* The page's states follow the section's width in rem, so they are
+   container queries on it, as Research's hanging indent is: a large
+   default text size reaches the column's 1040px cap while the column is
+   still narrow in rem, and there the page keeps a narrower form.
+   - Stacked (the rules above): a phone; the portrait over the paragraph.
+   - Inset, from a column of 19.5rem that is also 540px wide, as at a
+     large text size on a desktop or a tablet: the portrait floats into
+     the paragraph. (At a 32px text size the column narrows from 690px to
+     628px where the container's margins widen, at a 769px window; 19.5rem
+     is 624px there, so the inset holds across that step.)
+   - The margin, from 40rem: two tracks, a 12rem margin and the measure.
+   - The wide margin, from 55rem: a 20rem margin. At the default text size
+     that is a window of about 1014px; at 20px text or more, never.
+   Screen only: paper has its own form (see Print). The portrait's sizes
+   attribute (about.html) follows these widths: keep the two in step. */
+@media screen {
+  /* The credits: each label beside its value, wherever the column holds
+     the longest label and the address side by side. 21.75rem leaves room
+     over that, so that at a 32px text size the table does not come and
+     go where the container's margins widen (a 769px window) */
+  @container ab (min-width: 21.75rem) {
+    .ab-facts > div {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      column-gap: var(--sp-3);
+      align-items: baseline;
+    }
+
+    .ab-facts dd {
+      margin: 0;
+    }
+  }
+
+  /* Wider, two pairs a row, each label over its value */
+  @container ab (min-width: 26rem) {
+    .ab-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-facts > div {
+      display: block;
+      padding: var(--sp-3) 0;
+    }
+
+    .ab-facts dd {
+      margin-top: var(--sp-1);
+    }
+  }
+
+  /* Inset: the portrait floats into the start of the paragraph, its top
+     level with the first capitals, and the paragraph wraps beside and
+     below it; the thesis clears it. A third of the column, up to 13rem, so
+     that the line beside it stays readable. Never on a phone at the
+     default text size, where a third of the column is a thumbnail. */
+  @container ab (min-width: 19.5rem) and (min-width: 540px) {
+    .ab-portrait {
+      float: left;
+      width: min(13rem, 32cqi);
+      margin: 0 var(--sp-4) var(--sp-3) 0;
+    }
+
+    .ab-lede {
+      margin-top: 0;
+      text-box: trim-start cap alphabetic;
+    }
+
+    .ab-thesis {
+      clear: left;
+    }
+
+    /* The photograph's foot on a baseline. A line is set short wherever
+       its box meets the float's margin box, so a line whose letters fall
+       wholly below the photograph could still be indented beside nothing.
+       Where the first capitals are trimmed level with its top, the
+       photograph is sized to the cap height plus whole lines of the
+       paragraph (to the nearest line, keeping 4:5), and the wrap ends a
+       quarter line below its foot: the last line beside it sits on the
+       foot, and the next runs the full measure. The figure takes the
+       paragraph's size and leading, so that cap and lh are the
+       paragraph's own. The margin box, and so the thesis's clearance, is
+       unchanged. Without these units, the width above holds. */
+    @supports (text-box: trim-start cap alphabetic) and (width: calc(round(nearest, 1cap, 1lh))) {
+      .ab-portrait {
+        font-size: var(--fs-body);
+        line-height: 1.65; /* the paragraph's (.ab-lede) */
+        width: calc((round(nearest, min(13rem, 32cqi) * 1.25 - 1cap, 1lh) + 1cap) / 1.25);
+        shape-outside: inset(0 0 calc(var(--sp-3) - 0.25lh) 0);
+      }
+    }
+  }
+
+  /* The margin: two tracks, 12rem and the measure. The portrait stands in
+     the margin beside the paragraph, its top level with the first capitals
+     (the paragraph's start is trimmed to its cap height), and the thesis
+     follows the paragraph in the measure, at its fixed gap. The portrait
+     spans both rows: when it is the taller side, its extra height falls to
+     the second, flexible row, below the thesis and never between the two.
+     A float does not apply to a grid item. */
+  @container ab (min-width: 40rem) {
+    .about > * {
+      --ab-margin: 12rem;
+    }
+
+    .ab-opening {
+      display: grid;
+      grid-template-columns: var(--ab-margin) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--sp-5);
+      align-items: start;
+    }
+
+    .ab-portrait {
+      grid-row: 1 / span 2;
+      width: auto;
+      margin: 0;
+    }
+
+    .ab-lede {
+      grid-column: 2;
+      margin-top: 0;
+      text-box: trim-start cap alphabetic;
+    }
+
+    .ab-thesis {
+      grid-column: 2;
+    }
+
+    /* Three credits a row: the first column is the margin's width, so the
+       stage and the address stand on the portrait's axis; the other two
+       share the measure */
+    .ab-facts {
+      grid-template-columns: var(--ab-margin) repeat(2, minmax(0, 1fr));
+    }
+
+    /* The lists hang their kickers in the margin, level with the first
+       item, as Portfolio hangs its sidehead; the group's hairline spans
+       both tracks */
+    .ab-group {
+      display: grid;
+      grid-template-columns: var(--ab-margin) minmax(0, 1fr);
+      column-gap: var(--sp-5);
+      align-items: baseline;
+      border-top: 1px solid var(--c-rule);
+    }
+
+    .ab-group > .kicker {
+      margin: 0;
+    }
+
+    .ab-group li:first-child {
+      border-top: 0;
+    }
+
+    .ab-fields li {
+      font-size: 1.375rem;
+    }
+
+    /* The close's question and link stand on the measure's axis */
+    .ab-close .next-step {
+      padding-left: calc(var(--ab-margin) + var(--sp-5));
+    }
+  }
+
+  /* The wide margin: the portrait's own 20rem, which the 640px file serves
+     sharply on a 2x screen. The measure beside it is then at least 32.5rem,
+     so the paragraph steps up once, to 1.25rem, and the thesis with it. At
+     the 1040px column the credits' three columns come out equal. */
+  @container ab (min-width: 55rem) {
+    .about > * {
+      --ab-margin: 20rem;
+    }
+
+    .ab-lede {
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .ab-thesis {
+      font-size: 1.75rem;
+    }
+  }
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
@@ -3350,11 +3731,9 @@ html:has(.portfolio) {
     display: none;
   }
 
-  /* Print the header once, at the top of page 1, and the About photo in its
-     place, however far the reader had scrolled (sticky would stamp them
-     wherever the viewport was) */
-  .site-header,
-  .about-photo-wrap {
+  /* Print the header once, at the top of page 1, however far the reader
+     had scrolled (sticky would stamp it wherever the viewport was) */
+  .site-header {
     position: static;
   }
 
@@ -3741,5 +4120,155 @@ html:has(.portfolio) {
     break-inside: avoid;
     padding-bottom: calc(var(--sp-3) + var(--pf-keep));
     margin-bottom: calc(-1 * var(--pf-keep));
+  }
+
+  /* About prints as its author page in small, on two pages on Letter and
+     A4 in Chrome and Safari at the default 0.4in margins: the masthead,
+     the opening and the credits on page 1, the lists, the close and the
+     footer on page 2. (With 1in margins it takes three, or two on A4 in
+     Chrome.) Safari's Letter print has the least room to spare: one more
+     list item would carry it to a third page. The portrait
+     stands at a modest size beside the opening paragraph, the thesis under
+     both: a grid, but one kept whole at the top of page 1, so it never
+     meets a page break. The credits run as lines of text and are kept
+     whole, so their kicker never stands at a page foot. The two lists
+     print as plain blocks, each kept whole for the same reason, and the
+     close as the one-line next step. The layout queries are screen only,
+     so these are the page's only print forms. */
+  .about .masthead {
+    padding-block: var(--sp-4); /* with no fill to frame, only white space */
+    margin-bottom: var(--sp-4);
+  }
+
+  .ab-opening {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: var(--sp-4);
+    align-items: start;
+    margin-top: 0;
+    break-inside: avoid;
+  }
+
+  .ab-portrait {
+    width: auto;
+  }
+
+  .ab-lede {
+    margin-top: 0;
+    max-width: none;
+    font-size: var(--fs-body);
+    text-box: trim-start cap alphabetic; /* cap height level with the photograph */
+  }
+
+  .ab-thesis {
+    grid-column: 1 / -1;
+    margin-top: var(--sp-4);
+    padding-block: var(--sp-3);
+    font-size: var(--fs-h3);
+  }
+
+  .ab-colophon {
+    margin-top: var(--sp-4);
+    break-inside: avoid;
+  }
+
+  /* On paper the credits run as lines of text under the kicker's
+     hairline, as credits run under a masthead, and the path to the CV ends
+     the run. Each label stands beside its value, their first lines level,
+     so the degree's second line hangs under its date; every line of the
+     run keeps one 1.5rem pitch. The gap between two pairs is a widened
+     word space, which a line's end drops, so a pair moves to the next line
+     only when it does not fit. A pair is never cut in two. */
+  .ab-colophon {
+    line-height: 1.5rem;
+    word-spacing: var(--sp-4);
+  }
+
+  .ab-colophon > .kicker,
+  .ab-facts > div,
+  .ab-cv {
+    word-spacing: normal;
+  }
+
+  .ab-colophon > .kicker {
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--c-rule);
+  }
+
+  .ab-facts {
+    display: inline;
+  }
+
+  .ab-facts > div {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+  }
+
+  .ab-facts dt {
+    display: inline;
+    margin-right: 0.4em;
+  }
+
+  /* A grid's baseline is its first line's, so the label and the pair
+     stand on the value's first line, and the degree's second line hangs */
+  .ab-facts dd {
+    display: inline-grid;
+    margin: 0;
+  }
+
+  .ab-cv {
+    display: inline-block;
+    margin: 0;
+  }
+
+  .ab-cv .edit {
+    font-size: var(--fs-body);
+  }
+
+  .ab-group,
+  .ab-group + .ab-group {
+    margin-top: var(--sp-5);
+    break-inside: avoid;
+  }
+
+  .ab-fields li {
+    padding-block: var(--sp-2);
+    font-size: var(--fs-body);
+  }
+
+  /* On paper the close is the next-step line it stands in for, as on
+     Research and Portfolio: the question and the link run in (on one line
+     at the default margins; with 1in margins the link can wrap), under
+     the band's rule, which keeps to the column. As on Research, its box
+     reaches over the footer (the value and its reasons are Research's), so
+     that near a page foot the two move on together; the band's fill is
+     dropped for the same reason. With 1in margins Safari wraps the
+     footer's links, so there the footer can still move on alone if the
+     close falls within about 2rem of a page foot; a reach long enough to
+     cover that would carry Safari's Letter print at 0.4in to a third
+     page. */
+  .ab-close {
+    --ab-foot: 22.75rem;
+    margin: var(--sp-5) 0 calc(-1 * var(--ab-foot));
+    padding: var(--sp-3) 0 calc(var(--sp-4) + var(--ab-foot));
+    background: none;
+    break-inside: avoid;
+  }
+
+  .ab-close-q {
+    display: inline;
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: var(--fs-body);
+    line-height: inherit;
+    color: var(--c-ink);
+  }
+
+  /* The question's closing line break (for a copy pasted without styles)
+     would part the line here */
+  .ab-close-q br {
+    display: none;
   }
 }
